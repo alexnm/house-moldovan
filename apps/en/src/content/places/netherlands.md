@@ -10,8 +10,8 @@ bestTime:
   - months: [6, 7, 8]
     label: pleasant summer weather
 showMap: true
-cover: ../../assets/netherlands/amsterdam.JPG
-coverLocation: netherlands/amsterdam
+cover: ../../assets/netherlands/amsterdam-amstel.JPG
+coverLocation: Amstel river, Amsterdam
 thumbnail: ../../assets/netherlands/haarlem-mill.JPG
 locations:
   - id: amsterdam
