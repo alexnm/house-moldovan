@@ -1,4 +1,4 @@
-import type { MarkdownHeading } from "@astrojs/markdown-remark";
+import type { MarkdownHeading } from "astro";
 
 /** h2 in MDX; optional nested h3 subsections. */
 export type TocSection = {

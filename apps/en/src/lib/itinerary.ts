@@ -1,5 +1,5 @@
 import type { ImageMetadata } from "astro";
-import type { MarkdownHeading } from "@astrojs/markdown-remark";
+import type { MarkdownHeading } from "astro";
 import type { ResolvedLocation } from "~/lib/locations";
 import { placeCoverFromFrontmatterPath } from "~/lib/placeCover";
 import {

@@ -20,6 +20,8 @@ const sharedRoot = fileURLToPath(
 export default defineConfig({
   site: SITE,
   output: "static",
+  // Astro 7 defaults to "jsx", which strips whitespace between inline elements.
+  compressHTML: true,
   trailingSlash: "never",
   prefetch: {
     defaultStrategy: "hover",

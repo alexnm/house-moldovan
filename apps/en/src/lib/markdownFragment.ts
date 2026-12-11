@@ -1,9 +1,9 @@
 import { createMarkdownProcessor } from "@astrojs/markdown-remark";
-import type { MarkdownProcessor } from "@astrojs/markdown-remark";
+import type { MarkdownRenderer } from "@astrojs/markdown-remark";
 
-let processor: MarkdownProcessor | null = null;
+let processor: MarkdownRenderer | null = null;
 
-async function getProcessor(): Promise<MarkdownProcessor> {
+async function getProcessor(): Promise<MarkdownRenderer> {
   processor ??= await createMarkdownProcessor();
   return processor;
 }

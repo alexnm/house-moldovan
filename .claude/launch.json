@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "en",
+      "runtimeExecutable": "zsh",
+      "runtimeArgs": ["-c", "source ~/.nvm/nvm.sh && nvm use >/dev/null && pnpm dev:en"],
+      "port": 4321
+    },
+    {
+      "name": "ro",
+      "runtimeExecutable": "zsh",
+      "runtimeArgs": ["-c", "source ~/.nvm/nvm.sh && nvm use >/dev/null && pnpm dev:ro"],
+      "port": 4322
+    }
+  ]
+}
