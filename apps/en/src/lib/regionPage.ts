@@ -126,7 +126,12 @@ export type RegionFeaturedStory = RegionNote & {
 function pickFeaturedStory(
   articles: AnyEnArticle[],
   featuredId: string | undefined,
+  spotlightId: string | undefined,
 ): AnyEnArticle | undefined {
+  const spotlight = spotlightId
+    ? articles.find((a) => a.kind === "spotlight" && a.id === spotlightId)
+    : undefined;
+  if (spotlight) return spotlight;
   const stories = articles.filter((a) => a.kind === "story");
   const pinned = featuredId
     ? stories.find((a) => a.id === featuredId)
@@ -198,7 +203,11 @@ export async function loadRegionPage(
   const articles = articlesForRegion(feed, region.id, regionMap);
   const accent = region.data.accent;
 
-  const featuredArticle = pickFeaturedStory(articles, region.data.featured?.id);
+  const featuredArticle = pickFeaturedStory(
+    articles,
+    region.data.featured?.id,
+    region.data.featuredSpotlight?.id,
+  );
   const featuredKey = featuredArticle ? articleKey(featuredArticle) : undefined;
 
   const dossierPicks = pickDossierArticles(

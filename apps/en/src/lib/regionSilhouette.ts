@@ -1,6 +1,6 @@
 /**
  * Region silhouettes for the home region tiles: the whole continent (or, for
- * the Middle East, the region) as one faint shape, without Russia. Built from the Natural Earth
+ * the Middle East, the region including North Africa) as one faint shape, without Russia. Built from the Natural Earth
  * atlas at build time (Mercator projection) and drawn in `currentColor`, so the tile decides the ink.
  */
 import world from "~/data/world-atlas.json";
@@ -34,6 +34,8 @@ const REGION_MEMBERS: Record<string, string[]> = {
     "Switzerland", "Ukraine", "United Kingdom", "Isle of Man", "Faroe Islands",
   ],
   "middle-east": [
+    // North Africa (the Maghreb) sits with the Middle East.
+    "Algeria", "Libya", "Morocco", "Tunisia", "Western Sahara",
     "Bahrain", "Egypt", "Iran", "Iraq", "Israel", "Jordan", "Kuwait", "Lebanon",
     "Oman", "Palestine", "Qatar", "Saudi Arabia", "Syria", "Turkey",
     "United Arab Emirates", "Yemen",
@@ -52,7 +54,7 @@ const REGION_MEMBERS: Record<string, string[]> = {
 const REGION_FRAME: Record<string, Frame> = {
   asia: [-11, 46, 56, 150],
   europe: [34, -25, 71.5, 42],
-  "middle-east": [12, 24, 43, 64],
+  "middle-east": [12, -18, 43, 64],
   "south-america": [-56, -82, 13, -34],
 };
 

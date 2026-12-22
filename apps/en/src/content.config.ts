@@ -50,6 +50,8 @@ const regions = defineCollection({
       cardImage: image(),
       /** Story pinned as the region's featured story. Falls back to the latest story in the region. */
       featured: reference("stories").optional(),
+      /** Spotlight pinned in the featured slot instead of a story. Wins over `featured`. */
+      featuredSpotlight: reference("spotlights").optional(),
       /** Wide photo beside the region card on the Explore page. */
       banner: image().optional(),
       /** Where the banner was taken, e.g. "Gardens by the Bay, Singapore". */

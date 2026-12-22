@@ -24,6 +24,7 @@ const SLUG_TO_ISO = {
   japan: "JPN",
   jordan: "JOR",
   malaysia: "MYS",
+  morocco: "MAR",
   netherlands: "NLD",
   peru: "PER",
   poland: "POL",
@@ -41,6 +42,13 @@ const SLUG_TO_ISO = {
  * mainland (Natural Earth admin-0 includes overseas departments).
  */
 const METROPOLITAN_EUROPE_ONLY = new Set(["france"]);
+
+/**
+ * Cut a country's outline off south of this latitude. Natural Earth draws
+ * Morocco with Western Sahara; its internationally recognised border is the
+ * straight line at 27°40′N.
+ */
+const SOUTH_LIMIT = { morocco: 27.6667 };
 
 /**
  * Natural Earth 10m is far too coarse for city-states (Singapore is 40 vertices
@@ -443,6 +451,31 @@ function filterMetropolitanEurope(rings) {
   });
 }
 
+/** Sutherland–Hodgman clip of `[lat, lng]` rings to everything north of `limit`. */
+function clipSouthOf(rings, limit) {
+  return rings
+    .map((ring) => {
+      const open = ring;
+      const out = [];
+      for (let i = 0; i < open.length; i++) {
+        const cur = open[i];
+        const prev = open[(i + open.length - 1) % open.length];
+        const crossing = () => {
+          const t = (limit - prev[0]) / (cur[0] - prev[0]);
+          return [limit, +(prev[1] + t * (cur[1] - prev[1])).toFixed(6)];
+        };
+        if (cur[0] >= limit) {
+          if (prev[0] < limit) out.push(crossing());
+          out.push(cur);
+        } else if (prev[0] >= limit) {
+          out.push(crossing());
+        }
+      }
+      return out.length >= 3 ? out : [];
+    })
+    .filter((ring) => ring.length);
+}
+
 const placesDir = join(import.meta.dirname, "../apps/en/src/content/places");
 const outDir = join(import.meta.dirname, "../apps/en/src/data/country-shapes");
 
@@ -495,6 +528,9 @@ for (const id of ids) {
     rings = toLeafletRings(feature.geometry);
     if (METROPOLITAN_EUROPE_ONLY.has(id)) {
       rings = filterMetropolitanEurope(rings);
+    }
+    if (SOUTH_LIMIT[id] !== undefined) {
+      rings = clipSouthOf(rings, SOUTH_LIMIT[id]);
     }
   }
 

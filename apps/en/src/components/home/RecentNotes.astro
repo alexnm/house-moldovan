@@ -1,8 +1,8 @@
 ---
 /**
- * Home "Recent journal notes": the newest story as a large featured card,
- * with the next four notes of any kind stacked beside it as dossier rows
- * (the region page's guide layout).
+ * Home "Recent journal notes": the pinned article (or the newest story) as a
+ * large featured card, with the next four notes of any kind stacked beside it
+ * as dossier rows (the region page's guide layout).
  */
 import type { CollectionEntry } from "astro:content";
 import RegionFeaturedStory from "~/components/region/RegionFeaturedStory.astro";
@@ -22,12 +22,18 @@ const ROW_COUNT = 4;
 export interface Props {
   /** Newest first. */
   feed: AnyEnArticle[];
+  /** Path of the article to pin in the large card. Falls back to the newest story. */
+  pinnedHref?: string;
 }
 
-const { feed } = Astro.props;
+const { feed, pinnedHref } = Astro.props;
 const regionsById = regionMapById(await getAllRegions());
 
-const featured = feed.find((a) => a.kind === "story") ?? feed[0];
+const pinned = pinnedHref
+  ? feed.find((a) => articleHref(a) === pinnedHref)
+  : undefined;
+const featured = pinned ?? feed.find((a) => a.kind === "story") ?? feed[0];
+const badge = pinned ? en.home.featured[pinned.kind] : en.home.latestStory;
 const rows = feed.filter((a) => a !== featured).slice(0, ROW_COUNT);
 
 async function places(a: AnyEnArticle): Promise<CollectionEntry<"places">[]> {
@@ -70,7 +76,7 @@ const dossier = await Promise.all(
           countryMeta={countryLine(await places(featured))}
           accent={featuredAccent}
           transitionName={`hero-${featured.id}`}
-          badge={en.home.latestStory}
+          badge={badge}
         />
       </div>
       {dossier.length > 0 && (

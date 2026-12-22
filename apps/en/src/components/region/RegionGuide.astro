@@ -46,6 +46,11 @@ const isSingle = !hasDossier || !featuredStory;
             hero={featuredStory.hero}
             countryMeta={featuredStory.countryMeta}
             accent={featuredStory.accent}
+            badge={
+              featuredStory.a.kind === "spotlight"
+                ? en.region.featuredSpotlight
+                : en.region.featuredStory
+            }
             transitionName={`hero-${featuredStory.a.id}`}
           />
         </div>
