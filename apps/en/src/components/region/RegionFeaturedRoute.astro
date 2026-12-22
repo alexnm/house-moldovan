@@ -112,21 +112,21 @@ const kicker = `${en.article.itinerary} · ${en.article.days(days)}`;
   .region-route__title {
     margin-top: 0.85rem;
     max-width: 30ch;
-    font-size: clamp(2.4rem, 6vw, 5.25rem);
+    font-size: var(--text-section);
     line-height: 0.88;
     letter-spacing: -0.04em;
     text-wrap: balance;
   }
 
   .region-route--plate .region-route__title {
-    font-size: clamp(1.85rem, 2.6vw, 3.15rem);
+    font-size: var(--text-place);
   }
 
   .region-route__summary {
     margin-top: 1rem;
     max-width: 46ch;
     font-family: var(--font-body);
-    font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.2rem);
+    font-size: var(--text-lead);
     line-height: 1.45;
     text-wrap: pretty;
     color: var(--color-photo-ink);
@@ -136,7 +136,7 @@ const kicker = `${en.article.itinerary} · ${en.article.days(days)}`;
   .region-route--plate .region-route__summary {
     margin-top: 0.7rem;
     max-width: 38ch;
-    font-size: 1rem;
+    font-size: var(--text-base);
     line-height: 1.4;
   }
 
@@ -144,7 +144,7 @@ const kicker = `${en.article.itinerary} · ${en.article.days(days)}`;
     margin-top: 0.85rem;
     max-width: 42ch;
     font-family: var(--font-sans);
-    font-size: 0.95rem;
+    font-size: var(--text-small);
     line-height: 1.4;
     color: var(--color-photo-ink);
     opacity: 0.85;
@@ -152,7 +152,6 @@ const kicker = `${en.article.itinerary} · ${en.article.days(days)}`;
 
   .region-route--plate .region-route__countries {
     margin-top: 0.65rem;
-    font-size: 0.9rem;
   }
 
   .region-route img {
