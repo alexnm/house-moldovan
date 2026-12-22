@@ -1,4 +1,4 @@
-import { defineConfig } from "astro/config";
+import { defineConfig, sharpImageService } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
@@ -29,6 +29,9 @@ export default defineConfig({
   image: {
     responsiveStyles: true,
     layout: "constrained",
+    // AVIF encoding dominates build time. Effort 2 (sharp defaults to 4) is
+    // several times faster at nearly the same file size.
+    service: sharpImageService({ avif: { effort: 2 } }),
   },
   integrations: [
     mdx(),

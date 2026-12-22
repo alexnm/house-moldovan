@@ -88,6 +88,7 @@ export async function buildLocationMapPins(
       ...ARTICLE_PIN_THUMB_SIZE,
       format: "avif",
       quality: 70,
+      layout: "none",
     });
     thumbByArticle.set(article.id, image.src);
     return image.src;
@@ -105,6 +106,7 @@ export async function buildLocationMapPins(
       ...ARTICLE_PIN_THUMB_SIZE,
       format: "avif",
       quality: 70,
+      layout: "none",
     });
     thumbByLocation.set(resolved.qualifiedId, image.src);
     return image.src;

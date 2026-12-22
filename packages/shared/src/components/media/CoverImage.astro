@@ -39,8 +39,14 @@ const {
 
 const lqip =
   placeholder === "blur"
-    ? await getImage({ src, width: 32, quality: 20, format: "webp" })
+    ? await getImage({ src, width: 32, quality: 20, format: "webp", layout: "none" })
     : null;
+
+// Cap the fallback `src`. Without a width, Astro also encodes a copy of every
+// photo at its full original size.
+const width = widths?.length
+  ? Math.min(src.width, Math.max(...widths))
+  : undefined;
 
 const shell = placeholder !== false;
 const layoutProps = layout !== undefined ? { layout } : {};
@@ -68,6 +74,7 @@ const imageClasses = ["cover-image", imageClass].filter(Boolean).join(" ");
         {...layoutProps}
         src={src}
         alt={alt}
+        width={width}
         widths={widths}
         sizes={sizes}
         format={format}
@@ -84,6 +91,7 @@ const imageClasses = ["cover-image", imageClass].filter(Boolean).join(" ");
       {...layoutProps}
       src={src}
       alt={alt}
+      width={width}
       widths={widths}
       sizes={sizes}
       format={format}

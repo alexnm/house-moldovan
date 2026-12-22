@@ -32,13 +32,21 @@ export async function loadAssetImage(path: string): Promise<ImageMetadata> {
 /** Full-screen and thumbnail sources for the photo viewer. */
 export async function lightboxSources(image: ImageMetadata) {
   const [full, thumb] = await Promise.all([
+    // layout: "none" stops the site-wide layout from also building ~8 unused sizes.
     getImage({
       src: image,
+      layout: "none",
       width: Math.min(image.width, 2400),
       format: "avif",
       quality: 82,
     }),
-    getImage({ src: image, width: 160, format: "avif", quality: 70 }),
+    getImage({
+      src: image,
+      width: 160,
+      format: "avif",
+      quality: 70,
+      layout: "none",
+    }),
   ]);
   return { full: full.src, thumb: thumb.src };
 }

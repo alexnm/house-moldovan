@@ -57,9 +57,9 @@ const hubPayload = await Promise.all(
     let coverSrc: string | undefined;
     let coverSrcSet: string | undefined;
     if (hero) {
-      const w480 = await getImage({ src: hero, width: 480, format: "avif" });
-      const w720 = await getImage({ src: hero, width: 720, format: "avif" });
-      const w960 = await getImage({ src: hero, width: 960, format: "avif" });
+      const w480 = await getImage({ src: hero, width: 480, format: "avif", layout: "none" });
+      const w720 = await getImage({ src: hero, width: 720, format: "avif", layout: "none" });
+      const w960 = await getImage({ src: hero, width: 960, format: "avif", layout: "none" });
       coverSrc = w720.src;
       coverSrcSet = `${w480.src} 480w, ${w720.src} 720w, ${w960.src} 960w`;
     }
