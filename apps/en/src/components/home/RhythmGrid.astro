@@ -69,13 +69,11 @@ const cells = buildRhythmCells(enriched, columns);
           meta={item.countryMeta}
           image={item.a.data.hero}
           imageAlt={item.a.data.title}
-          aspectClass={[
-            "aspect-square",
-            columns === 4 && "md:aspect-4/5",
-            span === 2 ? "lg:aspect-auto lg:h-full" : "lg:aspect-4/5",
-          ]
-            .filter(Boolean)
-            .join(" ")}
+          aspectClass={
+            span === 2
+              ? "aspect-4/3 lg:aspect-auto lg:h-full"
+              : "aspect-4/3 lg:aspect-4/5"
+          }
           accent={item.accent}
           regionLabel={item.regionLabel}
           transitionName={`hero-${item.a.id}`}
@@ -88,6 +86,23 @@ const cells = buildRhythmCells(enriched, columns);
 <style>
   .rhythm-grid {
     container-type: inline-size;
+  }
+
+  /* 4:3 cards are shorter: end the fade just above the region label. */
+  @media (width < 1024px) {
+    .rhythm-grid :global(.photo-scrim) {
+      background: linear-gradient(
+        to top,
+        color-mix(in oklch, var(--color-photo-scrim) 90%, transparent) 0%,
+        color-mix(in oklch, var(--color-photo-scrim) 55%, transparent) 25%,
+        transparent 58%
+      );
+    }
+
+    .rhythm-grid :global(.stamp) {
+      text-shadow: 0 1px 8px
+        color-mix(in oklch, var(--color-photo-scrim) 60%, transparent);
+    }
   }
 
   @media (width >= 1024px) {

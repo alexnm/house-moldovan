@@ -105,7 +105,7 @@
    `static` keeps the variables available to component <style> blocks. */
 @theme static {
   /* Text */
-  --text-label: 0.75rem; /* uppercase metadata only, never sentences */
+  --text-label: 0.7rem; /* uppercase metadata only, never sentences */
   --text-small: 0.875rem; /* photo captions, map pins, dense metadata */
   --text-base: 1rem; /* taglines, summaries, links, UI */
   --text-body: 1.125rem; /* article prose and intros */

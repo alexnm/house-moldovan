@@ -3,7 +3,7 @@ name: Peru
 flag: 🇵🇪
 localName: "Perú"
 region: south-america
-tagline: The land of the former Inca Empire offers a rich and unforgettable experience
+tagline: The land of the Inca Empire offers a rich and unforgettable experience
 bestTime:
   - months: [5, 6, 7, 8, 9, 10]
     label: the dry season in the Andes

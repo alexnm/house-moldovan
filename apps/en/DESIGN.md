@@ -52,7 +52,7 @@ typography:
     lineHeight: 1.72
   label:
     fontFamily: '"Nunito Variable", "Nunito", ui-sans-serif, system-ui, sans-serif'
-    fontSize: "0.75rem"
+    fontSize: "0.7rem"
     fontWeight: 400
     lineHeight: 1.4
     letterSpacing: "0.12em"
@@ -207,7 +207,7 @@ Each region derives accent ink for text on drenched tiles. Card photo washes use
 - **Headline / Section** (700, `clamp(2.1rem–3.25rem)`, line-height 0.94): `.section-heading`. Region chapter names use `.region-name` (uppercase).
 - **Title** (Big Shoulders 700, mixed case): Prose `h2`/`h3`/`h4`; photo card titles use Display at card scale.
 - **Body** (Nunito 400, 1.125rem, line-height 1.72): Article prose and intros. Other text uses the steps below. Max **68ch**.
-- **Micro label** (Nunito, 0.75rem, letter-spacing 0.12em, uppercase): Kickers (`.stamp-badge` on photos, `.stamp` / `.micro` on neutral) and metadata. Navigation uses Nunito at body size (`.nav-link`), not this micro style.
+- **Micro label** (Nunito, 0.7rem, letter-spacing 0.12em, uppercase): Kickers (`.stamp-badge` on photos, `.stamp` / `.micro` on neutral) and metadata. Navigation uses Nunito at body size (`.nav-link`), not this micro style.
 
 ### Type Scale
 
@@ -215,7 +215,7 @@ Every size is a `--text-*` token in `apps/en/src/styles/app.css` (also a Tailwin
 
 | Token        | Size           | Use                                                                                                       |
 | ------------ | -------------- | --------------------------------------------------------------------------------------------------------- |
-| `label`      | 0.75rem        | Uppercase metadata: photo locations, badges, kickers, fact labels, chips; also minor route labels on maps |
+| `label`      | 0.7rem         | Uppercase metadata: photo locations, badges, kickers, fact labels, chips; also minor route labels on maps |
 | `small`      | 0.875rem       | Photo captions, map pins and popups, dense metadata such as country lists                                 |
 | `base`       | 1rem           | Taglines, card summaries, links, navigation, callouts, map lists                                          |
 | `body`       | 1.125rem       | Article prose and intros                                                                                  |
@@ -331,7 +331,7 @@ Photo cards keep gradient scrims and a short accent tick (not a full-width chrom
 - **Kicker:** `.stamp` / `.stamp-badge` top-left over the scrim.
 - **Enter:** `.motion-reveal-media` on the card (or list item for country/itinerary tiles).
 - **Hover:** `.motion-hover-media` on the **cover shell** (`--motion-photo-scale` 1.04, `--duration-media` 700ms). Not on the `.cover-image` img.
-- **Layout:** `RhythmGrid`. List pages (Journal, Stories, Itineraries, Spotlights) use three columns repeating 2-1 / 1-1-1 / 1-2 / 1-1-1. Country pages, region pages and Continue reading pass `columns={4}` for plain rows of four. In both, wide cards fill out the last rows so none is part-empty.
+- **Layout:** `RhythmGrid`. List pages (Journal, Stories, Itineraries, Spotlights) use three columns repeating 2-1 / 1-1-1 / 1-2 / 1-1-1. Country pages, region pages and Continue reading pass `columns={4}` for plain rows of four. In both, wide cards fill out the last rows so none is part-empty. Below 1024px every card is 4:3, in two columns or one, with a shorter fade.
 
 ### Region Strip (home)
 
