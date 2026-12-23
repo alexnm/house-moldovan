@@ -571,21 +571,6 @@
     margin-bottom: var(--space-header);
   }
 
-  /* Standard card grid: 1 → sm:2 → lg:3 */
-  .grid-cards {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--grid-gap-compact);
-
-    @media (width >= 640px) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    @media (width >= 1024px) {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
   /* Explore country grid: 1 → sm:2 → md:3 → xl:4 */
   .grid-countries {
     display: grid;

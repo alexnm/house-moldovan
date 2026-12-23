@@ -7,13 +7,15 @@ import { countryLine } from "~/lib/articlePlaces";
 import type { Accent } from "@shared/lib/accent";
 import { getAllRegions, regionIdFromPlace, regionMapById } from "~/lib/regions";
 import { articleHref, articleKicker } from "~/lib/articles";
-import { buildRhythmCells, wideSharesRowWithSingle } from "~/lib/rhythmGrid";
+import { buildRhythmCells } from "~/lib/rhythmGrid";
 
 export interface Props {
   articles: AnyEnArticle[];
+  /** 3: list pages, with the wide-card rhythm. 4: plain rows at the end of a page. */
+  columns?: 3 | 4;
 }
 
-const { articles } = Astro.props;
+const { articles, columns = 3 } = Astro.props;
 const regionsById = regionMapById(await getAllRegions());
 
 type Enriched = {
@@ -40,65 +42,61 @@ const enriched: Enriched[] = await Promise.all(
   }),
 );
 
-const cells = buildRhythmCells(enriched);
+const cells = buildRhythmCells(enriched, columns);
 ---
 
-<div
-  class="rhythm-grid grid grid-cols-1 items-stretch gap-(--grid-gap-compact) md:grid-cols-2 lg:grid-cols-3"
+<ul
+  class:list={[
+    "rhythm-grid grid grid-cols-1 items-stretch gap-(--grid-gap-compact)",
+    columns === 4
+      ? "sm:grid-cols-2 lg:grid-cols-4"
+      : "md:grid-cols-2 lg:grid-cols-3",
+  ]}
+  style={`--columns: ${columns}`}
 >
   {
-    cells.map(({ item, span }, index) => {
-      const pairedWide = span === 2 && wideSharesRowWithSingle(cells, index);
-
-      return (
-        <div
-          class:list={[
-            "min-h-0",
-            span === 2 && "lg:col-span-2",
-            pairedWide && "rhythm-cell--wide-paired",
-            span === 2 &&
-              !pairedWide &&
-              "rhythm-cell--wide-solo lg:aspect-video",
-          ]}
-        >
-          <ArticleCard
-            href={articleHref(item.a)}
-            title={item.a.data.title}
-            kicker={articleKicker(item.a)}
-            meta={item.countryMeta}
-            image={item.a.data.hero}
-            imageAlt={item.a.data.title}
-            size={span === 2 ? "lg" : "md"}
-            aspectClass={
-              span === 2
-                ? "aspect-square lg:aspect-auto lg:h-full lg:min-h-0"
-                : "aspect-square lg:aspect-[4/5]"
-            }
-            accent={item.accent}
-            regionLabel={item.regionLabel}
-            transitionName={`hero-${item.a.id}`}
-          />
-        </div>
-      );
-    })
+    cells.map(({ item, span }) => (
+      <li
+        class:list={[
+          "min-h-0 min-w-0",
+          span === 2 && "rhythm-cell--wide lg:col-span-2",
+        ]}
+      >
+        <ArticleCard
+          href={articleHref(item.a)}
+          title={item.a.data.title}
+          kicker={articleKicker(item.a)}
+          meta={item.countryMeta}
+          image={item.a.data.hero}
+          imageAlt={item.a.data.title}
+          aspectClass={[
+            "aspect-square",
+            columns === 4 && "md:aspect-4/5",
+            span === 2 ? "lg:aspect-auto lg:h-full" : "lg:aspect-4/5",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+          accent={item.accent}
+          regionLabel={item.regionLabel}
+          transitionName={`hero-${item.a.id}`}
+        />
+      </li>
+    ))
   }
-</div>
+</ul>
 
 <style>
   .rhythm-grid {
     container-type: inline-size;
   }
 
-  @media (min-width: 1024px) {
-    /* Match single-column 4/5 height: col = (grid − 2 gaps) / 3 */
-    .rhythm-grid > .rhythm-cell--wide-paired {
-      height: calc((100cqw - 2 * var(--grid-gap-compact)) / 3 * 5 / 4);
-    }
-
-    .rhythm-grid > [class*="rhythm-cell--wide"] .article-card,
-    .rhythm-grid > [class*="rhythm-cell--wide"] figure {
-      height: 100%;
-      min-height: 0;
+  @media (width >= 1024px) {
+    /* Match the 4/5 single cards: col = (grid − gaps) / columns */
+    .rhythm-cell--wide {
+      height: calc(
+        (100cqw - (var(--columns) - 1) * var(--grid-gap-compact)) /
+          var(--columns) * 5 / 4
+      );
     }
   }
 </style>

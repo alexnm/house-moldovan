@@ -331,7 +331,7 @@ Photo cards keep gradient scrims and a short accent tick (not a full-width chrom
 - **Kicker:** `.stamp` / `.stamp-badge` top-left over the scrim.
 - **Enter:** `.motion-reveal-media` on the card (or list item for country/itinerary tiles).
 - **Hover:** `.motion-hover-media` on the **cover shell** (`--motion-photo-scale` 1.04, `--duration-media` 700ms). Not on the `.cover-image` img.
-- **Layout:** Asymmetric `rhythm-grid` (1–3 columns, optional wide cells).
+- **Layout:** `RhythmGrid`. List pages (Journal, Stories, Itineraries, Spotlights) use three columns repeating 2-1 / 1-1-1 / 1-2 / 1-1-1. Country pages, region pages and Continue reading pass `columns={4}` for plain rows of four. In both, wide cards fill out the last rows so none is part-empty.
 
 ### Region Strip (home)
 
