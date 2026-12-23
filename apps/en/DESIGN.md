@@ -29,30 +29,30 @@ colors:
 typography:
   display:
     fontFamily: '"Big Shoulders Display Variable", "Big Shoulders Display", ui-sans-serif, system-ui, sans-serif'
-    fontSize: "clamp(2.75rem, 5.5vw + 0.5rem, 6.5rem)"
+    fontSize: "clamp(2.5rem, 6vw + 0.75rem, 6.5rem)"
     fontWeight: 700
     lineHeight: 0.9
     letterSpacing: "-0.04em"
   headline:
     fontFamily: '"Big Shoulders Display Variable", "Big Shoulders Display", ui-sans-serif, system-ui, sans-serif'
-    fontSize: "clamp(2rem, 1.2rem + 2vw, 3.25rem)"
+    fontSize: "clamp(2.1rem, 1.4rem + 2.2vw, 3.25rem)"
     fontWeight: 700
     lineHeight: 0.94
     letterSpacing: "-0.035em"
   title:
     fontFamily: '"Big Shoulders Display Variable", "Big Shoulders Display", ui-sans-serif, system-ui, sans-serif'
-    fontSize: "1.3rem"
+    fontSize: "clamp(1.5rem, 1.25rem + 0.7vw, 1.875rem)"
     fontWeight: 700
     lineHeight: 1.05
     letterSpacing: "-0.03em"
   body:
     fontFamily: '"Nunito Variable", "Nunito", ui-sans-serif, system-ui, sans-serif'
-    fontSize: "1.0625rem"
+    fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.72
   label:
     fontFamily: '"Nunito Variable", "Nunito", ui-sans-serif, system-ui, sans-serif'
-    fontSize: "0.7rem"
+    fontSize: "0.75rem"
     fontWeight: 400
     lineHeight: 1.4
     letterSpacing: "0.12em"
@@ -203,13 +203,35 @@ Each region derives accent ink for text on drenched tiles. Card photo washes use
 
 ### Hierarchy
 
-- **Display / Page title** (700, `clamp(2.75rem–6.5rem)`, line-height 0.9, tracking −0.04em): `.page-title`, mixed case.
-- **Headline / Section** (700, `clamp(2rem–3.25rem)`, line-height 0.94): `.section-heading`. Region chapter names use `.region-name` (uppercase).
+- **Display / Page title** (700, `clamp(2.5rem–6.5rem)`, line-height 0.9, tracking −0.04em): `.page-title`, mixed case.
+- **Headline / Section** (700, `clamp(2.1rem–3.25rem)`, line-height 0.94): `.section-heading`. Region chapter names use `.region-name` (uppercase).
 - **Title** (Big Shoulders 700, mixed case): Prose `h2`/`h3`/`h4`; photo card titles use Display at card scale.
-- **Body** (Nunito 400, 1.125rem, line-height 1.72): Article prose and all other text. Max **68ch**.
-- **Micro label** (Nunito, 0.68–0.72rem, letter-spacing 0.12em, uppercase): Kickers (`.stamp-badge` on photos, `.stamp` / `.micro` on neutral) and metadata. Navigation uses Nunito at body size (`.nav-link`), not this micro style.
+- **Body** (Nunito 400, 1.125rem, line-height 1.72): Article prose and intros. Other text uses the steps below. Max **68ch**.
+- **Micro label** (Nunito, 0.75rem, letter-spacing 0.12em, uppercase): Kickers (`.stamp-badge` on photos, `.stamp` / `.micro` on neutral) and metadata. Navigation uses Nunito at body size (`.nav-link`), not this micro style.
+
+### Type Scale
+
+Every size is a `--text-*` token in `apps/en/src/styles/app.css` (also a Tailwind utility, e.g. `text-place`).
+
+| Token        | Size           | Use                                                                                                       |
+| ------------ | -------------- | --------------------------------------------------------------------------------------------------------- |
+| `label`      | 0.75rem        | Uppercase metadata: photo locations, badges, kickers, fact labels, chips; also minor route labels on maps |
+| `small`      | 0.875rem       | Photo captions, map pins and popups, dense metadata such as country lists                                 |
+| `base`       | 1rem           | Taglines, card summaries, links, navigation, callouts, map lists                                          |
+| `body`       | 1.125rem       | Article prose and intros                                                                                  |
+| `lead`       | 1 → 1.25rem    | Hero summaries                                                                                            |
+| `minor`      | 1.25rem        | Prose `h4`, blockquotes, small headings                                                                   |
+| `card-title` | 1.5 → 1.875rem | Article cards, prose `h3`                                                                                 |
+| `subsection` | 1.75 → 2.25rem | Prose `h2`, `.subsection-heading`                                                                         |
+| `place`      | 2 → 2.75rem    | Region and country names on cards, map panels, featured stories                                           |
+| `section`    | 2.1 → 3.25rem  | `.section-heading`                                                                                        |
+| `page`       | 2.5 → 6.5rem   | `.page-title`                                                                                             |
+
+Exceptions: map attribution and country labels, the passport die, the region hero's name and photo locations, and the decorative quote mark.
 
 ### Named Rules
+
+**The Small Text Is Earned Rule.** Sentences are never smaller than `base`, except photo captions and crowded areas such as map popups. Do not add in-between sizes; pick the nearest step.
 
 **The Poster Owns Place Names Rule.** Uppercase display is reserved for `.region-name` and the homepage brand title. Section headings and story titles stay mixed case.
 
@@ -309,7 +331,7 @@ Photo cards keep gradient scrims and a short accent tick (not a full-width chrom
 - **Kicker:** `.stamp` / `.stamp-badge` top-left over the scrim.
 - **Enter:** `.motion-reveal-media` on the card (or list item for country/itinerary tiles).
 - **Hover:** `.motion-hover-media` on the **cover shell** (`--motion-photo-scale` 1.04, `--duration-media` 700ms). Not on the `.cover-image` img.
-- **Layout:** Asymmetric `rhythm-grid` (1–3 columns, optional wide cells).
+- **Layout:** `RhythmGrid`. List pages (Journal, Stories, Itineraries, Spotlights) use three columns repeating 2-1 / 1-1-1 / 1-2 / 1-1-1. Country pages, region pages and Continue reading pass `columns={4}` for plain rows of four. In both, wide cards fill out the last rows so none is part-empty.
 
 ### Region Strip (home)
 

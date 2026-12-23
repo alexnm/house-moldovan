@@ -23,12 +23,12 @@ const { days } = Astro.props;
       >
         <div class="pt-[3px]">
           <p class="micro text-accent-ink">Day {d.dayIndex}</p>
-          <p class="display text-2xl leading-none text-ink-faint">
+          <p class="display text-card-title leading-none text-ink-faint">
             {String(d.dayIndex).padStart(2, "0")}
           </p>
         </div>
         <div>
-          <p class="text-lg leading-snug text-ink sm:text-xl">
+          <p class="text-body leading-snug text-ink">
             {d.locations.map((loc, i) => (
               <span>
                 {i > 0 ? <span class="text-ink-faint"> &bull; </span> : null}

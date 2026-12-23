@@ -127,10 +127,10 @@ export async function getReadNextArticle(
   return list[0] ?? null;
 }
 
-const MAX_READ_NEXT = 3;
+const MAX_READ_NEXT = 4;
 
 /**
- * Up to `limit` (max 3) follow-up stories for the end of the article, using the
+ * Up to `limit` (max 4) follow-up stories for the end of the article, using the
  * same priority as a single read-next; later picks stay anchored to
  * `current` and exclude earlier picks. Fewer are returned if the feed is small.
  */

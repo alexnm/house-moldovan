@@ -5,7 +5,7 @@ import RegionMapHero from "~/components/region/RegionMapHero.astro";
 import RegionGuide from "~/components/region/RegionGuide.astro";
 import NoteFromUs from "~/components/NoteFromUs.astro";
 import RegionMapHub from "~/components/region/RegionMapHub.astro";
-import ArticleCard from "~/components/home/ArticleCard.astro";
+import RhythmGrid from "~/components/home/RhythmGrid.astro";
 import { en } from "~/i18n/en";
 import { getAllRegions } from "~/lib/regions";
 import { loadRegionPage } from "~/lib/regionPage";
@@ -106,24 +106,7 @@ const nextRegion =
               {en.region.storiesHeading(name)}
             </h2>
           </header>
-          <ul class="grid-cards">
-            {notes.map((item) => (
-              <li>
-                <ArticleCard
-                  href={item.href}
-                  title={item.a.data.title}
-                  kicker={item.kicker}
-                  meta={item.countryMeta}
-                  image={item.a.data.hero}
-                  imageAlt={item.a.data.title}
-                  size="md"
-                  accent={item.accent}
-                  regionLabel={name}
-                  transitionName={`hero-${item.a.id}`}
-                />
-              </li>
-            ))}
-          </ul>
+          <RhythmGrid articles={notes.map((item) => item.a)} columns={4} />
         </section>
       )
     }

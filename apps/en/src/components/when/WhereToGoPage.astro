@@ -303,7 +303,8 @@ const regionsWithCount = page.regions.filter((r) => r.inSeason.length > 0);
 </script>
 
 <style>
-  /* Month picker: twelve tiles in a row; scrolls sideways on phones. */
+  /* Month picker: twelve tiles in a row, two rows of six on small
+     laptops; scrolls sideways on phones. */
   .when-months {
     position: relative;
     display: flex;
@@ -315,10 +316,14 @@ const regionsWithCount = page.regions.filter((r) => r.inSeason.length > 0);
 
     @media (width >= 1024px) {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       overflow: visible;
       margin-inline: 0;
       padding-inline: 0;
+    }
+
+    @media (width >= 1280px) {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
     }
   }
 
@@ -351,24 +356,21 @@ const regionsWithCount = page.regions.filter((r) => r.inSeason.length > 0);
 
   .when-month__name {
     display: block;
-    font-size: 1.65rem;
+    font-size: var(--text-card-title);
     line-height: 0.9;
     text-transform: uppercase;
     color: var(--color-ink);
-
-    @media (width >= 1024px) {
-      font-size: 2.1rem;
-    }
   }
 
   .when-month__now {
     display: block;
     margin-top: 0.3rem;
-    font-size: 0.62rem;
+    font-size: var(--text-label);
     font-weight: 700;
-    letter-spacing: var(--tracking-microcaps);
+    /* Tiles are narrow: tighter caps, and "This month" may take two lines. */
+    letter-spacing: 0.04em;
+    line-height: 1.1;
     text-transform: uppercase;
-    white-space: nowrap;
     opacity: 0.8;
   }
 
@@ -394,7 +396,7 @@ const regionsWithCount = page.regions.filter((r) => r.inSeason.length > 0);
   .when-month small {
     display: block;
     margin-top: 0.45rem;
-    font-size: 0.68rem;
+    font-size: var(--text-label);
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -456,7 +458,7 @@ const regionsWithCount = page.regions.filter((r) => r.inSeason.length > 0);
   .when-region__count {
     position: relative;
     margin: 0 0 0.35rem;
-    font-size: 0.72rem;
+    font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: var(--tracking-microcaps);
     text-transform: uppercase;
@@ -466,7 +468,7 @@ const regionsWithCount = page.regions.filter((r) => r.inSeason.length > 0);
   .when-region__name {
     position: relative;
     margin: 0;
-    font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.4rem);
+    font-size: var(--text-subsection);
     line-height: 0.9;
     text-transform: uppercase;
   }
@@ -474,7 +476,7 @@ const regionsWithCount = page.regions.filter((r) => r.inSeason.length > 0);
   .when-region__list {
     position: relative;
     margin: 0.5rem 0 0;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     line-height: 1.4;
   }
 
@@ -541,13 +543,13 @@ const regionsWithCount = page.regions.filter((r) => r.inSeason.length > 0);
   .when-row__name {
     display: flex;
     gap: 0.5rem;
-    font-size: clamp(1.4rem, 1.1rem + 0.8vw, 1.75rem);
+    font-size: var(--text-card-title);
     line-height: 0.95;
   }
 
   .when-row__best {
     white-space: pre-line;
-    font-size: 0.875rem;
+    font-size: var(--text-base);
     line-height: 1.4;
     color: var(--color-ink-dim);
   }

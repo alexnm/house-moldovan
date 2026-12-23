@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
 import BaseLayout from "~/layouts/BaseLayout.astro";
-import ArticleCard from "~/components/home/ArticleCard.astro";
+import RhythmGrid from "~/components/home/RhythmGrid.astro";
 import CountryGlance from "~/components/country/CountryGlance.astro";
 import { countryFacts } from "~/lib/countryFacts";
 import {
@@ -150,26 +150,7 @@ const sections: SectionLink[] = [
 
       {
         entries.length > 0 ? (
-          <ul class="grid-cards">
-            {entries.map(
-              ({ article, href, kicker, countryMeta, accent, regionLabel }) => (
-                <li>
-                  <ArticleCard
-                    href={href}
-                    title={article.data.title}
-                    kicker={kicker}
-                    meta={countryMeta}
-                    image={article.data.hero}
-                    imageAlt={article.data.title}
-                    size="md"
-                    accent={accent}
-                    regionLabel={regionLabel}
-                    transitionName={`hero-${article.id}`}
-                  />
-                </li>
-              ),
-            )}
-          </ul>
+          <RhythmGrid articles={entries.map((e) => e.article)} columns={4} />
         ) : (
           <div class="space-y-4 py-12">
             <p class="text-ink-dim">{en.places.noStoriesYet}</p>

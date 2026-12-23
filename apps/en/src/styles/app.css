@@ -101,6 +101,25 @@
     var(--ease-cinema-fast) both;
 }
 
+/* Type scale (DESIGN.md). Every font size on the site picks one of these steps.
+   `static` keeps the variables available to component <style> blocks. */
+@theme static {
+  /* Text */
+  --text-label: 0.75rem; /* uppercase metadata only, never sentences */
+  --text-small: 0.875rem; /* photo captions, map pins, dense metadata */
+  --text-base: 1rem; /* taglines, summaries, links, UI */
+  --text-body: 1.125rem; /* article prose and intros */
+  --text-lead: clamp(1rem, 0.9rem + 0.45vw, 1.25rem); /* hero summaries */
+
+  /* Headings */
+  --text-minor: 1.25rem;
+  --text-card-title: clamp(1.5rem, 1.25rem + 0.7vw, 1.875rem);
+  --text-subsection: clamp(1.75rem, 1.5rem + 0.85vw, 2.25rem);
+  --text-place: clamp(2rem, 1.7rem + 1.2vw, 2.75rem);
+  --text-section: clamp(2.1rem, 1.4rem + 2.2vw, 3.25rem);
+  --text-page: clamp(2.5rem, 6vw + 0.75rem, 6.5rem);
+}
+
 /* Page shells: wide on laptop and below, full canvas on large screens */
 @utility max-w-canvas {
   max-width: var(--container-wide);
@@ -372,7 +391,7 @@
   .hero-summary {
     max-width: 46ch;
     font-family: var(--font-sans);
-    font-size: clamp(1rem, 0.9rem + 0.45vw, 1.3rem);
+    font-size: var(--text-lead);
     font-weight: 420;
     line-height: 1.4;
     text-wrap: balance;
@@ -381,7 +400,7 @@
   /* Stamp metadata on photos */
   .stamp {
     font-family: var(--font-sans);
-    font-size: 0.7rem;
+    font-size: var(--text-label);
     letter-spacing: var(--tracking-microcaps);
     text-transform: uppercase;
     color: inherit;
@@ -395,7 +414,7 @@
     padding: 0.35rem 0.55rem;
     border-radius: 2px;
     font-family: var(--font-sans);
-    font-size: 0.68rem;
+    font-size: var(--text-label);
     letter-spacing: var(--tracking-microcaps);
     text-transform: uppercase;
     line-height: 1.4;
@@ -552,21 +571,6 @@
     margin-bottom: var(--space-header);
   }
 
-  /* Standard card grid: 1 → sm:2 → lg:3 */
-  .grid-cards {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--grid-gap-compact);
-
-    @media (width >= 640px) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    @media (width >= 1024px) {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
   /* Explore country grid: 1 → sm:2 → md:3 → xl:4 */
   .grid-countries {
     display: grid;
@@ -603,7 +607,7 @@
 
   .micro {
     font-family: var(--font-sans);
-    font-size: 0.72rem;
+    font-size: var(--text-label);
     letter-spacing: var(--tracking-microcaps);
     text-transform: uppercase;
     color: var(--color-ink-dim);
@@ -612,7 +616,7 @@
   /* Secondary continue CTAs ("See all…") — sans action voice, quieter than nav */
   .link-more {
     font-family: var(--font-sans);
-    font-size: 0.95rem;
+    font-size: var(--text-base);
     font-weight: 500;
     letter-spacing: -0.01em;
     line-height: 1.2;
@@ -621,7 +625,7 @@
   /* Primary wayfinding — Nunito at body size, not passport-stamp micro */
   .nav-link {
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: var(--text-base);
     letter-spacing: -0.01em;
     line-height: 1.2;
     color: var(--color-ink-nav);
@@ -633,7 +637,7 @@
   }
 
   .nav-link--sub {
-    font-size: 1rem;
+    font-size: var(--text-base);
   }
 
   .display {
@@ -660,7 +664,7 @@
 
   .site-logo--footer {
     font-family: var(--font-sans);
-    font-size: 1.15rem;
+    font-size: var(--text-body);
     font-weight: 550;
     letter-spacing: -0.01em;
     line-height: 1.2;
@@ -675,7 +679,7 @@
 
   .prose-body {
     font-family: var(--font-body);
-    font-size: 1.125rem;
+    font-size: var(--text-body);
     line-height: 1.72;
     color: var(--color-ink);
     max-width: var(--container-prose);
@@ -745,7 +749,7 @@
   }
 
   .prose-body h2 {
-    font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.15rem);
+    font-size: var(--text-subsection);
     margin-top: 2.4em;
     margin-bottom: 0.6em;
   }
@@ -766,13 +770,13 @@
   }
 
   .prose-body h3 {
-    font-size: 1.8rem;
+    font-size: var(--text-card-title);
     margin-top: 1.8em;
     margin-bottom: 0.4em;
   }
 
   .prose-body h4 {
-    font-size: 1.2rem;
+    font-size: var(--text-minor);
     margin-top: 1.5em;
     margin-bottom: 0.35em;
   }
@@ -788,7 +792,7 @@
     font-family: var(--font-body);
     font-style: italic;
     font-weight: 500;
-    font-size: 1.35rem;
+    font-size: var(--text-minor);
     line-height: 1.4;
     color: var(--color-ink);
     padding-inline-start: 0;
@@ -858,7 +862,7 @@
 
   .prose-body figcaption {
     text-align: center;
-    font-size: 0.95em;
+    font-size: var(--text-small);
     line-height: 1.4;
     color: var(--color-ink-dim);
   }
@@ -891,7 +895,7 @@
     column-gap: 0.875rem;
     margin-block: 1.6em;
     padding: 1.1rem 1.35rem 1.2rem;
-    font-size: 0.95em;
+    font-size: var(--text-base);
     line-height: 1.65;
     color: var(--color-ink);
 
@@ -955,7 +959,7 @@
     --list-card-marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
     margin-block: 1.6em;
     padding: 1.1rem 1.35rem 1.15rem;
-    font-size: 0.95em;
+    font-size: var(--text-base);
     line-height: 1.55;
     color: var(--color-ink);
 
@@ -1280,17 +1284,17 @@
   }
 
   .nav-mobile-panel .nav-link {
-    font-size: 1.125rem;
+    font-size: var(--text-body);
   }
 
   .nav-mobile-panel .nav-link--sub {
-    font-size: 1rem;
+    font-size: var(--text-base);
   }
 
   /* Display-scale page titles. Mixed case by default so long story /
      spotlight / itinerary headlines stay readable (Poster Owns Place Names). */
   .page-title {
-    font-size: clamp(2.5rem, 6vw + 0.75rem, 6.5rem);
+    font-size: var(--text-page);
     line-height: 1.04;
     letter-spacing: -0.04em;
     text-transform: none;
@@ -1308,7 +1312,7 @@
   }
 
   .section-heading {
-    font-size: clamp(2.1rem, 1.4rem + 2.2vw, 3.25rem);
+    font-size: var(--text-section);
     text-transform: none;
   }
 
@@ -1318,7 +1322,7 @@
   }
 
   .subsection-heading {
-    font-size: clamp(1.7rem, 1.15rem + 1.1vw, 2rem);
+    font-size: var(--text-subsection);
     text-transform: none;
   }
 
@@ -1342,11 +1346,11 @@
   }
 
   .prose-body h2 {
-    font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.15rem);
+    font-size: var(--text-subsection);
   }
 
   .prose-body h3 {
-    font-size: 1.8rem;
+    font-size: var(--text-card-title);
   }
 
   .link-accent::after {

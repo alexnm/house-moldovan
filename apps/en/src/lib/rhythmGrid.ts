@@ -1,86 +1,66 @@
 export interface RhythmCell<T> {
   item: T;
+  /** Columns taken on the desktop grid. */
   span: 1 | 2;
 }
 
-const LG_COLUMNS = 3;
+type Row = (1 | 2)[];
 
-type SpanCell = Pick<RhythmCell<unknown>, "span">;
+const THREE: Row = [1, 1, 1];
+const WIDE_LEFT: Row = [2, 1];
+const WIDE_RIGHT: Row = [1, 2];
 
-function rhythmRows(cells: SpanCell[]): SpanCell[][] {
-  const rows: SpanCell[][] = [];
-  let row: SpanCell[] = [];
-  let col = 0;
+/** List pages, three columns: the wide card alternates left and right. */
+const RHYTHM: Row[] = [WIDE_LEFT, THREE, WIDE_RIGHT, THREE];
 
-  for (const cell of cells) {
-    if (col + cell.span > LG_COLUMNS) {
-      if (row.length) rows.push(row);
-      row = [];
-      col = 0;
-    }
-    row.push(cell);
-    col += cell.span;
-    if (col >= LG_COLUMNS) {
-      rows.push(row);
-      row = [];
-      col = 0;
-    }
+/**
+ * Three-column rows for `count` cards. Follows RHYTHM, but swaps the last rows
+ * where needed so none is part-empty (a lone card is the only exception).
+ */
+function rhythmRows(count: number): Row[] {
+  if (count === 1) return [[2]];
+
+  const rows: Row[] = [];
+  let lastWide = WIDE_RIGHT;
+  let left = count;
+
+  while (left > 0) {
+    let row = RHYTHM[rows.length % RHYTHM.length]!;
+    const nextWide = lastWide === WIDE_LEFT ? WIDE_RIGHT : WIDE_LEFT;
+    // Rows hold two or three cards; never leave a single card behind.
+    if (left === 3) row = THREE;
+    else if (left === 2 || left === 4) row = nextWide;
+
+    if (row !== THREE) lastWide = row;
+    rows.push(row);
+    left -= row.length;
   }
 
-  if (row.length) rows.push(row);
   return rows;
 }
 
-/** Whether a wide cell (span 2) sits on a 3-col row with a single (span 1). */
-export function wideSharesRowWithSingle(
-  cells: SpanCell[],
-  index: number,
-): boolean {
-  if (cells[index]?.span !== 2) return false;
+/** Four-column rows: plain, with wide cards only where the last rows need them. */
+function evenRows(count: number): Row[] {
+  if (count === 1) return [[2]];
 
-  let cursor = 0;
-  for (const row of rhythmRows(cells)) {
-    const rowStart = cursor;
-    const rowEnd = cursor + row.length - 1;
-    cursor += row.length;
+  const rows: Row[] = [];
+  let left = count;
 
-    if (index < rowStart || index > rowEnd) continue;
-
-    return row.some((c) => c.span === 1) && row.some((c) => c.span === 2);
+  while (left > 0) {
+    if (left === 2) rows.push([2, 2]);
+    else if (left === 3 || left === 5) rows.push([2, 1, 1]);
+    else rows.push([1, 1, 1, 1]);
+    left -= rows.at(-1)!.length;
   }
 
-  return false;
+  return rows;
 }
 
-/** First item double-width, then cycle 5 singles / double / 3 singles / double … */
-export function buildRhythmCells<T>(list: T[]): RhythmCell<T>[] {
-  const out: RhythmCell<T>[] = [];
-  if (list.length <= 1) {
-    const only = list[0];
-    if (only) out.push({ item: only, span: 1 });
-    return out;
-  }
-  let i = 0;
-  const first = list[i];
-  if (first) {
-    out.push({ item: first, span: 2 });
-    i += 1;
-  }
-  const runs = [5, 3];
-  let runIdx = 0;
-  while (i < list.length) {
-    const runLen = runs[runIdx % runs.length] ?? 0;
-    for (let k = 0; k < runLen && i < list.length; k += 1) {
-      const single = list[i];
-      if (single) out.push({ item: single, span: 1 });
-      i += 1;
-    }
-    const dbl = list[i];
-    if (dbl) {
-      out.push({ item: dbl, span: 2 });
-      i += 1;
-    }
-    runIdx += 1;
-  }
-  return out;
+export function buildRhythmCells<T>(
+  list: T[],
+  columns: 3 | 4 = 3,
+): RhythmCell<T>[] {
+  const rows = columns === 4 ? evenRows(list.length) : rhythmRows(list.length);
+  const spans = rows.flat();
+  return list.map((item, i) => ({ item, span: spans[i] ?? 1 }));
 }

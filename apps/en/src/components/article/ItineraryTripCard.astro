@@ -65,7 +65,7 @@ const { facts, why, map, mapLabel } = Astro.props;
               f.value
             )}
             {f.note && (
-              <span class="block text-sm font-normal text-ink-dim">
+              <span class="block text-small font-normal text-ink-dim">
                 {f.note}
               </span>
             )}
@@ -79,7 +79,7 @@ const { facts, why, map, mapLabel } = Astro.props;
     why && (
       <div class="border-t border-line px-6 py-6 md:px-7">
         <p class="micro m-0 text-accent-ink">{en.article.itineraryWhy}</p>
-        <p class="m-0 mt-2.5 text-[1.0625rem] leading-relaxed text-ink">
+        <p class="m-0 mt-2.5 text-base leading-relaxed text-ink">
           {why}
         </p>
       </div>
