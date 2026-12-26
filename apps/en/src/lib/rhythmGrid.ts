@@ -4,22 +4,25 @@ export interface RhythmCell<T> {
   span: 1 | 2;
 }
 
+/**
+ * Desktop layout, by number of cards:
+ * - `pair`: one or two cards, half the width each
+ * - `trio`: one row split 4:3:3, the first card leads
+ * - `list`: thirds, with double-width cards for rhythm
+ */
+export type RhythmLayout = "pair" | "trio" | "list";
+
 type Row = (1 | 2)[];
 
 const THREE: Row = [1, 1, 1];
 const WIDE_LEFT: Row = [2, 1];
 const WIDE_RIGHT: Row = [1, 2];
 
-/** List pages, three columns: the wide card alternates left and right. */
+/** The wide card alternates left and right. */
 const RHYTHM: Row[] = [WIDE_LEFT, THREE, WIDE_RIGHT, THREE];
 
-/**
- * Three-column rows for `count` cards. Follows RHYTHM, but swaps the last rows
- * where needed so none is part-empty (a lone card is the only exception).
- */
-function rhythmRows(count: number): Row[] {
-  if (count === 1) return [[2]];
-
+/** Rows for a list. Follows RHYTHM, but swaps the last rows so none is part-empty. */
+function listRows(count: number): Row[] {
   const rows: Row[] = [];
   let lastWide = WIDE_RIGHT;
   let left = count;
@@ -39,28 +42,14 @@ function rhythmRows(count: number): Row[] {
   return rows;
 }
 
-/** Four-column rows: plain, with wide cards only where the last rows need them. */
-function evenRows(count: number): Row[] {
-  if (count === 1) return [[2]];
-
-  const rows: Row[] = [];
-  let left = count;
-
-  while (left > 0) {
-    if (left === 2) rows.push([2, 2]);
-    else if (left === 3 || left === 5) rows.push([2, 1, 1]);
-    else rows.push([1, 1, 1, 1]);
-    left -= rows.at(-1)!.length;
-  }
-
-  return rows;
+export function rhythmLayout(count: number): RhythmLayout {
+  if (count <= 2) return "pair";
+  return count === 3 ? "trio" : "list";
 }
 
-export function buildRhythmCells<T>(
-  list: T[],
-  columns: 3 | 4 = 3,
-): RhythmCell<T>[] {
-  const rows = columns === 4 ? evenRows(list.length) : rhythmRows(list.length);
-  const spans = rows.flat();
+export function buildRhythmCells<T>(list: T[]): RhythmCell<T>[] {
+  if (rhythmLayout(list.length) !== "list")
+    return list.map((item) => ({ item, span: 1 }));
+  const spans = listRows(list.length).flat();
   return list.map((item, i) => ({ item, span: spans[i] ?? 1 }));
 }

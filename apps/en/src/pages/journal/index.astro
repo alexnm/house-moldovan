@@ -1,29 +1,51 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
-import JournalIndexHeader from "~/components/journal/JournalIndexHeader.astro";
-import RegionFilteredGrid from "~/components/journal/RegionFilteredGrid.astro";
+import ExperienceHero from "~/components/experiences/ExperienceHero.astro";
+import JournalTypeSection from "~/components/journal/JournalTypeSection.astro";
 import { en } from "~/i18n/en";
-import { getEnFeed } from "~/lib/content";
+import { getEnFeed, type AnyEnArticle } from "~/lib/content";
+import { experiencesWithArticles } from "~/lib/experiences";
+
+const PER_SECTION = 3;
 
 const feed = await getEnFeed();
+const experiences = await experiencesWithArticles(feed);
+const newest = (kind: AnyEnArticle["kind"]) =>
+  feed.filter((a) => a.kind === kind).slice(0, PER_SECTION);
+
+const sections = [
+  {
+    title: en.nav.itineraries,
+    summary: en.itinerariesIndex.intro,
+    href: "/itineraries",
+    linkLabel: en.journal.allItineraries,
+    articles: newest("itinerary"),
+  },
+  {
+    title: en.nav.stories,
+    summary: en.storiesIndex.intro,
+    href: "/stories",
+    linkLabel: en.journal.allStories,
+    articles: newest("story"),
+  },
+  {
+    title: en.nav.spotlights,
+    summary: en.spotlightsIndex.intro,
+    href: "/spotlights",
+    linkLabel: en.journal.allSpotlights,
+    articles: newest("spotlight"),
+  },
+].filter((section) => section.articles.length > 0);
 ---
 
 <BaseLayout
   title={`${en.journal.title} · ${en.siteName}`}
   description={en.journal.metaDescription}
 >
-  <JournalIndexHeader
-    title={en.journal.title}
-    summary={en.journal.summary}
-    note={en.journal.note}
-  />
-  {
-    feed.length > 0 ? (
-      <RegionFilteredGrid articles={feed} />
-    ) : (
-      <p class="pad-canvas mx-auto max-w-canvas py-16 text-ink-dim">
-        {en.journal.empty}
-      </p>
-    )
-  }
+  <ExperienceHero experiences={experiences} />
+  <div id="journal" class="scroll-mt-20">
+    {sections.map((section) => (
+      <JournalTypeSection {...section} />
+    ))}
+  </div>
 </BaseLayout>

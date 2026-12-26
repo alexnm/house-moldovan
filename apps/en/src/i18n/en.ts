@@ -28,7 +28,7 @@ export const en = {
     },
     exploreCta: "See all regions",
     featuredCta: "See all countries",
-    seeAll: "See entire journal",
+    seeAll: "Browse the journal",
     about: {
       editorialKicker: "About us",
       heading: "The family travel journal",
@@ -46,12 +46,13 @@ export const en = {
       spotlight: "Featured spotlight",
       itinerary: "Featured itinerary",
     },
-    seeEntire: "See entire journal",
+    seeEntire: "Browse the journal",
     empty:
       "No notes match this filter. Try Stories, Spotlights, or Itineraries above.",
     pageOf: (page: number, total: number) => `Page ${page} of ${total}`,
-    summary: "Every story, itinerary and spotlight, newest first",
-    note: "This is where everything we write ends up, a single journal with no order and no hierarchy. This is our entire collection of writings and photos from all our trips.",
+    allItineraries: "All itineraries",
+    allStories: "All stories",
+    allSpotlights: "All spotlights",
   },
   /** Personal note from the authors at the top of the journal index pages. */
   authorNote: {
@@ -84,6 +85,11 @@ export const en = {
     sub: "Start from a region, find a country, and read the journal notes related to it.",
     regionsNav: "Jump to region",
     viewRegion: (name: string) => `Explore ${name}`,
+  },
+  experiences: {
+    prompt: "What are you looking for?",
+    browse: "Browse the journal",
+    aboutUs: "About Mela and Alex",
   },
   when: {
     navLabel: "Where to go now",

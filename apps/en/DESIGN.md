@@ -331,7 +331,7 @@ Photo cards keep gradient scrims and a short accent tick (not a full-width chrom
 - **Kicker:** `.stamp` / `.stamp-badge` top-left over the scrim.
 - **Enter:** `.motion-reveal-media` on the card (or list item for country/itinerary tiles).
 - **Hover:** `.motion-hover-media` on the **cover shell** (`--motion-photo-scale` 1.04, `--duration-media` 700ms). Not on the `.cover-image` img.
-- **Layout:** `RhythmGrid`. List pages (Journal, Stories, Itineraries, Spotlights) use three columns repeating 2-1 / 1-1-1 / 1-2 / 1-1-1. Country pages, region pages and Continue reading pass `columns={4}` for plain rows of four. In both, wide cards fill out the last rows so none is part-empty. Below 1024px every card is 4:3, in two columns or one, with a shorter fade.
+- **Layout:** `RhythmGrid`, everywhere articles are listed. The number of cards picks the desktop layout: one or two take half the width each; three share one row split 4:3:3, with the first card leading (Journal sections, Continue reading); four or more use three columns repeating 2-1 / 1-1-1 / 1-2 / 1-1-1, and the last rows adjust so none is part-empty. Every row has the same height (34% of the grid width). Never go to four columns: titles get crowded. Below 1024px every card is 4:3, in two columns or one, with a shorter fade.
 
 ### Region Strip (home)
 

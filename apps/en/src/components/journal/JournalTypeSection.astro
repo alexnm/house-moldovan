@@ -1,0 +1,40 @@
+---
+/** One kind of article on the Journal page: the newest few and a link to the rest. */
+import RhythmGrid from "~/components/home/RhythmGrid.astro";
+import type { AnyEnArticle } from "~/lib/content";
+
+interface Props {
+  title: string;
+  summary: string;
+  href: string;
+  linkLabel: string;
+  /** Newest first. */
+  articles: AnyEnArticle[];
+}
+
+const { title, summary, href, linkLabel, articles } = Astro.props;
+---
+
+<section class="section section-y">
+  <header class="section-header flex items-end justify-between gap-8">
+    <div>
+      <h2 class="display section-heading">{title}</h2>
+      <p class="mt-2 text-body text-ink-dim">{summary}</p>
+    </div>
+    <a
+      href={href}
+      class="link-more link-accent link-accent--dim hidden shrink-0 sm:inline"
+    >
+      {linkLabel} →
+    </a>
+  </header>
+
+  <RhythmGrid articles={articles} />
+
+  <a
+    href={href}
+    class="link-more link-accent link-accent--dim mt-(--space-block) inline-block sm:hidden"
+  >
+    {linkLabel} →
+  </a>
+</section>

@@ -7,15 +7,13 @@ import { countryLine } from "~/lib/articlePlaces";
 import type { Accent } from "@shared/lib/accent";
 import { getAllRegions, regionIdFromPlace, regionMapById } from "~/lib/regions";
 import { articleHref, articleKicker } from "~/lib/articles";
-import { buildRhythmCells } from "~/lib/rhythmGrid";
+import { buildRhythmCells, rhythmLayout } from "~/lib/rhythmGrid";
 
 export interface Props {
   articles: AnyEnArticle[];
-  /** 3: list pages, with the wide-card rhythm. 4: plain rows at the end of a page. */
-  columns?: 3 | 4;
 }
 
-const { articles, columns = 3 } = Astro.props;
+const { articles } = Astro.props;
 const regionsById = regionMapById(await getAllRegions());
 
 type Enriched = {
@@ -42,17 +40,16 @@ const enriched: Enriched[] = await Promise.all(
   }),
 );
 
-const cells = buildRhythmCells(enriched, columns);
+const cells = buildRhythmCells(enriched);
+const layout = rhythmLayout(cells.length);
 ---
 
 <ul
   class:list={[
     "rhythm-grid grid grid-cols-1 items-stretch gap-(--grid-gap-compact)",
-    columns === 4
-      ? "sm:grid-cols-2 lg:grid-cols-4"
-      : "md:grid-cols-2 lg:grid-cols-3",
+    `rhythm-grid--${layout}`,
+    layout === "list" ? "md:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2",
   ]}
-  style={`--columns: ${columns}`}
 >
   {
     cells.map(({ item, span }) => (
@@ -69,11 +66,7 @@ const cells = buildRhythmCells(enriched, columns);
           meta={item.countryMeta}
           image={item.a.data.hero}
           imageAlt={item.a.data.title}
-          aspectClass={
-            span === 2
-              ? "aspect-4/3 lg:aspect-auto lg:h-full"
-              : "aspect-4/3 lg:aspect-4/5"
-          }
+          aspectClass="aspect-4/3"
           accent={item.accent}
           regionLabel={item.regionLabel}
           transitionName={`hero-${item.a.id}`}
@@ -105,13 +98,28 @@ const cells = buildRhythmCells(enriched, columns);
     }
   }
 
+  /* Two columns: the lead card takes a whole row, so no cell stays empty. */
+  @media (640px <= width < 1024px) {
+    .rhythm-grid--trio > li:first-child {
+      grid-column: span 2;
+    }
+  }
+
   @media (width >= 1024px) {
-    /* Match the 4/5 single cards: col = (grid − gaps) / columns */
-    .rhythm-cell--wide {
-      height: calc(
-        (100cqw - (var(--columns) - 1) * var(--grid-gap-compact)) /
-          var(--columns) * 5 / 4
-      );
+    /* One height for every row, whatever the card's width. */
+    .rhythm-grid :global(.article-card figure) {
+      height: 34cqw;
+      aspect-ratio: auto;
+    }
+
+    /* The first card leads; the others keep room for one-line titles. */
+    .rhythm-grid--trio {
+      grid-template-columns: 4fr 3fr 3fr;
+    }
+
+    /* Panoramic crop: keep roofs and spires, the text covers the bottom. */
+    .rhythm-cell--wide :global(.article-card img) {
+      object-position: center 25%;
     }
   }
 </style>

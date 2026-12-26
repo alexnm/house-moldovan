@@ -1,0 +1,500 @@
+---
+/**
+ * Full-screen opening of the Journal: a list of experiences. Pointing at or
+ * choosing one swaps the photo and the three places beside it, which link to
+ * articles.
+ */
+import CoverImage from "@shared/components/media/CoverImage.astro";
+import portrait from "~/assets/about/alex-mela.JPG";
+import { en } from "~/i18n/en";
+import { articleHref } from "~/lib/articles";
+import { placeShortName } from "~/lib/articlePlaces";
+import { getPlace, primaryCountryFromArticle } from "~/lib/content";
+import type { ExperienceWithArticles } from "~/lib/experiences";
+
+interface Props {
+  experiences: ExperienceWithArticles[];
+}
+
+const t = en.experiences;
+
+const experiences = await Promise.all(
+  Astro.props.experiences.map(async (experience) => ({
+    ...experience,
+    picks: await Promise.all(
+      experience.picks.map(async (pick) => {
+        const country = await getPlace(primaryCountryFromArticle(pick.article));
+        return {
+          ...pick,
+          country: country && placeShortName(country),
+          flag: country?.data.flag,
+        };
+      }),
+    ),
+  })),
+);
+---
+
+<header class="experience-hero" data-nav-hero data-experience-hero>
+  {experiences.map((experience, i) => (
+    <div
+      class:list={["experience-hero__photo", i === 0 && "is-active"]}
+      data-experience-photo={experience.id}
+      hidden={i !== 0}
+      aria-hidden="true"
+    >
+      <CoverImage
+        src={experience.photo}
+        alt=""
+        widths={[640, 960, 1280, 1920, 2560]}
+        sizes="100vw"
+        priority={i === 0}
+        loading={i === 0 ? undefined : "lazy"}
+        placeholder="blur"
+        format="avif"
+        quality={82}
+        wrapperClass="absolute inset-0"
+        class="h-full w-full object-cover"
+      />
+    </div>
+  ))}
+  <div class="experience-hero__scrim" aria-hidden="true"></div>
+
+  <div class="experience-hero__content pad-canvas mx-auto max-w-canvas">
+    <div class="experience-hero__choice">
+      <h1 class="experience-hero__prompt" id="experience-prompt">
+        {t.prompt}
+      </h1>
+      <ul
+        class="experience-hero__experiences"
+        aria-labelledby="experience-prompt"
+      >
+        {experiences.map((experience, i) => (
+          <li>
+            <button
+              type="button"
+              class="display experience-hero__experience"
+              data-experience={experience.id}
+              aria-pressed={i === 0 ? "true" : "false"}
+            >
+              {experience.title}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {experiences.map((experience, i) => (
+      <div
+        class:list={["experience-hero__panel", i === 0 && "is-active"]}
+        data-experience-panel={experience.id}
+      >
+        <div class="experience-hero__about">
+          <div class="experience-hero__voice">
+            <a
+              href="/about"
+              class="experience-hero__avatar"
+              aria-label={t.aboutUs}
+            >
+              <CoverImage
+                src={portrait}
+                alt=""
+                widths={[80, 120, 160, 240]}
+                sizes="3.5rem"
+                format="avif"
+                quality={82}
+                loading="eager"
+                wrapperClass="absolute inset-0"
+                class="h-full w-full object-cover"
+              />
+            </a>
+            <p class="experience-hero__line">{experience.line}</p>
+          </div>
+          <a href="#journal" class="link-more experience-hero__more">
+            {t.browse} <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <ul class="experience-hero__picks">
+          {experience.picks.map((pick) => (
+            <li>
+              <a href={articleHref(pick.article)} class="experience-pick group">
+                <span
+                  class="experience-pick__photo"
+                  style={pick.position && `--pick-position: ${pick.position}`}
+                >
+                  <CoverImage
+                    src={pick.photo ?? pick.article.data.hero}
+                    alt=""
+                    widths={[320, 480, 640, 800]}
+                    sizes="(min-width: 1024px) 26rem, 19rem"
+                    format="avif"
+                    quality={80}
+                    loading="lazy"
+                    wrapperClass="motion-hover-media absolute inset-0"
+                    class="h-full w-full object-cover"
+                  />
+                </span>
+                <span class="experience-pick__label">
+                  <span class="display experience-pick__place">
+                    {pick.place}
+                  </span>
+                  <span
+                    class="experience-pick__country"
+                    aria-hidden={
+                      pick.country === pick.place ? "true" : undefined
+                    }
+                  >
+                    {pick.flag && <span aria-hidden="true">{pick.flag}</span>}
+                    {pick.country}
+                  </span>
+                  <span class="sr-only">: {pick.article.data.title}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</header>
+
+<style>
+  .experience-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background: var(--color-photo-scrim);
+    color: var(--color-photo-ink);
+  }
+
+  .experience-hero__photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    opacity: 0;
+    transition: opacity var(--duration-load) var(--ease-cinema);
+  }
+
+  .experience-hero__photo.is-active {
+    opacity: 1;
+  }
+
+  .experience-hero__photo[hidden] {
+    display: none;
+  }
+
+  .experience-hero__scrim {
+    --scrim: var(--color-photo-scrim);
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(
+        to top,
+        var(--scrim),
+        color-mix(in oklch, var(--scrim) 80%, transparent) 10%,
+        color-mix(in oklch, var(--scrim) 25%, transparent) 55%,
+        transparent
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklch, var(--scrim) 60%, transparent),
+        color-mix(in oklch, var(--scrim) 32%, transparent) 30%
+      );
+
+    @media (width >= 1024px) {
+      background:
+        linear-gradient(
+          to right,
+          color-mix(in oklch, var(--scrim) 78%, transparent),
+          color-mix(in oklch, var(--scrim) 42%, transparent) 38%,
+          transparent 62%
+        ),
+        linear-gradient(
+          to top,
+          var(--scrim),
+          color-mix(in oklch, var(--scrim) 80%, transparent) 10%,
+          transparent 45%
+        ),
+        linear-gradient(
+          to bottom,
+          color-mix(in oklch, var(--scrim) 55%, transparent),
+          transparent 16%
+        );
+    }
+  }
+
+  /* The panels share one cell, so switching never moves the page. */
+  .experience-hero__content {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: 1.5rem;
+    min-height: 100svh;
+    padding-top: clamp(5.25rem, 13svh, 8rem);
+    padding-bottom: var(--space-hero-bottom);
+  }
+
+  .experience-hero__choice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .experience-hero__prompt {
+    font-size: var(--text-lead);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .experience-hero__experiences {
+    margin-top: 0.75rem;
+  }
+
+  .experience-hero__experience {
+    display: inline-block;
+    min-height: 2.75rem;
+    padding: 0.05em 0;
+    font-size: clamp(2.35rem, min(4.4vw, 6.9svh), 4.5rem);
+    line-height: 0.98;
+    text-align: left;
+    cursor: pointer;
+    color: color-mix(in oklch, var(--color-photo-ink) 64%, transparent);
+    transition: color var(--duration-ui) var(--ease-cinema);
+  }
+
+  .experience-hero__experience:hover,
+  .experience-hero__experience[aria-pressed="true"] {
+    color: var(--color-photo-ink);
+  }
+
+  .experience-hero__panel {
+    grid-row: 2;
+    grid-column: 1;
+    align-self: end;
+    visibility: hidden;
+  }
+
+  .experience-hero__panel.is-active {
+    visibility: visible;
+  }
+
+  /* Only what changes fades, so the portrait and link hold still. */
+  .experience-hero__line,
+  .experience-hero__picks {
+    opacity: 0;
+  }
+
+  .experience-hero__panel.is-active
+    :is(.experience-hero__line, .experience-hero__picks) {
+    opacity: 1;
+    transition: opacity var(--duration-load) var(--ease-cinema);
+  }
+
+  .experience-hero__about {
+    @media (width >= 1024px) {
+      max-width: 24rem;
+    }
+
+    @media (width >= 1280px) {
+      max-width: 28rem;
+    }
+  }
+
+  .experience-hero__voice {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .experience-hero__avatar {
+    position: relative;
+    flex: none;
+    width: 3.25rem;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+
+    transition: box-shadow var(--duration-ui) var(--ease-cinema);
+
+    @media (width >= 1024px) {
+      width: 3.5rem;
+    }
+  }
+
+  .experience-hero__avatar:is(:hover, :focus-visible) {
+    box-shadow: 0 0 0 2px var(--color-photo-ink);
+  }
+
+  .experience-hero__line {
+    font-size: var(--text-lead);
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  .experience-hero__more {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding-block: 0.6rem;
+    border-bottom: 2px solid var(--color-accent);
+    font-weight: 700;
+  }
+
+  /* Phone: a swipeable row. Desktop: in the bottom-right corner, free of the
+     list, so short screens still fit everything. */
+  .experience-hero__picks {
+    display: flex;
+    gap: var(--grid-gap-compact);
+    margin-top: 1.5rem;
+    margin-inline: calc(var(--space-canvas-x) * -1);
+    padding-inline: var(--space-canvas-x);
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    @media (width >= 1024px) {
+      position: absolute;
+      right: var(--space-canvas-x-md);
+      bottom: var(--space-hero-bottom);
+      width: min(56vw, 44rem);
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+  }
+
+  .experience-hero__picks > li {
+    flex: 0 0 10.5rem;
+
+    @media (width >= 1024px) {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+
+  /* A small travel poster: tall photo, big place name. Text is sized
+     from the card's width. */
+  .experience-pick {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--color-photo-scrim);
+    color: var(--color-photo-ink);
+    box-shadow: var(--shadow-rest);
+  }
+
+  .experience-pick:focus-visible {
+    outline: 2px solid var(--color-photo-ink);
+    outline-offset: 2px;
+  }
+
+  /* In here, not a utility class: Astro's own image styles beat those. */
+  .experience-pick__photo :global(img) {
+    object-position: var(--pick-position, center);
+  }
+
+  .experience-pick__photo {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+  }
+
+  .experience-pick__photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      color-mix(in oklch, var(--color-photo-scrim) 92%, transparent),
+      color-mix(in oklch, var(--color-photo-scrim) 55%, transparent) 28%,
+      transparent 60%
+    );
+  }
+
+  .experience-pick__label {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 6cqi;
+  }
+
+  .experience-pick__place {
+    display: block;
+    /* Past 20cqi the longest name, Buenos Aires, no longer fits. */
+    font-size: 16.5cqi;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .experience-pick__country {
+    display: flex;
+    gap: 0.35rem;
+    margin-top: 0.15rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .experience-hero__photo,
+    .experience-hero__panel.is-active
+      :is(.experience-hero__line, .experience-hero__picks) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  function initExperienceHero() {
+    const hero = document.querySelector<HTMLElement>("[data-experience-hero]");
+    if (!hero || hero.dataset.experienceReady) return;
+    hero.dataset.experienceReady = "true";
+
+    const buttons = [
+      ...hero.querySelectorAll<HTMLButtonElement>("[data-experience]"),
+    ];
+    const photos = [
+      ...hero.querySelectorAll<HTMLElement>("[data-experience-photo]"),
+    ];
+    const panels = [
+      ...hero.querySelectorAll<HTMLElement>("[data-experience-panel]"),
+    ];
+
+    const show = (id: string) => {
+      for (const b of buttons)
+        b.setAttribute("aria-pressed", String(b.dataset.experience === id));
+      for (const p of photos) {
+        const on = p.dataset.experiencePhoto === id;
+        if (on) p.hidden = false;
+        p.classList.toggle("is-active", on);
+      }
+      for (const p of panels)
+        p.classList.toggle("is-active", p.dataset.experiencePanel === id);
+    };
+
+    for (const button of buttons) {
+      const id = button.dataset.experience!;
+      button.addEventListener("click", () => show(id));
+      button.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") show(id);
+      });
+    }
+
+    const initial = new URLSearchParams(location.search).get("experience");
+    if (initial && buttons.some((b) => b.dataset.experience === initial))
+      show(initial);
+
+    // Fetch the other photos once the page has settled, ready for hovering.
+    const loadRest = () => photos.forEach((p) => (p.hidden = false));
+    if (document.readyState === "complete") setTimeout(loadRest, 300);
+    else
+      window.addEventListener("load", () => setTimeout(loadRest, 300), {
+        once: true,
+      });
+  }
+
+  initExperienceHero();
+  document.addEventListener("astro:page-load", initExperienceHero);
+</script>
