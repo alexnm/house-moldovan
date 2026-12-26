@@ -56,4 +56,4 @@ When you look at the flag of Cambodia, you kind figure out how important Angkor 
 
 The largest religious site in the world by area, Angkor Wat is a UNESCO World Heritage Site and one of the most iconic landmarks in Southeast Asia. The tourism industry revolves around this site and particularly around Siem Reap, the gateway to Angkor Wat.
 
-Our short visit in 2018 did center around [the visit to Angkor](/stories/angkor-wat-temples/guide), but we also discovered the rural parts of the country around the Tonlé Sap lake. It was an eye-opening experience to see the daily life of the people living in the floating villages around the lake.
+Our short visit in 2018 did center around [the visit to Angkor](/stories/angkor-wat-temples-guide), but we also discovered the rural parts of the country around the Tonlé Sap lake. It was an eye-opening experience to see the daily life of the people living in the floating villages around the lake.
