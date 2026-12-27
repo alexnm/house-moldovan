@@ -27,7 +27,7 @@ const regions = await getAllRegions();
           <li>
             <a
               href={`/explore/region/${r.id}`}
-              class="accent-scope accent-drenched region-tile group relative flex aspect-square flex-col justify-end gap-4 overflow-hidden rounded-sm p-4 shadow-rest md:aspect-4/5 md:p-5"
+              class="accent-scope accent-drenched region-tile group relative flex aspect-4/5 flex-col justify-end gap-4 overflow-hidden rounded-sm p-4 shadow-rest md:p-5"
               data-accent={r.data.accent}
             >
               {cover && (

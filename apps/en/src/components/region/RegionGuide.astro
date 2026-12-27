@@ -5,6 +5,7 @@ import type {
   RegionDossierItem,
   RegionFeaturedStory as FeaturedStoryData,
 } from "~/lib/regionPage";
+import RhythmGrid from "~/components/home/RhythmGrid.astro";
 import RegionDossier from "./RegionDossier.astro";
 import RegionFeaturedStory from "./RegionFeaturedStory.astro";
 
@@ -72,6 +73,10 @@ const isSingle = !hasDossier || !featuredStory;
               />
             ))}
           </div>
+          {/* Below 1024px the list becomes a row of cards that scrolls sideways. */}
+          <div class="region-guide__cards">
+            <RhythmGrid articles={dossier.map((item) => item.a)} swipe="always" />
+          </div>
         </div>
       )
     }
@@ -81,9 +86,10 @@ const isSingle = !hasDossier || !featuredStory;
 <style>
   .region-guide__grid {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--grid-gap-compact);
 
-    @media (width >= 900px) {
+    @media (width >= 1024px) {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       /* Featured card stretches to the combined height of the dossier column. */
       align-items: stretch;
@@ -96,20 +102,33 @@ const isSingle = !hasDossier || !featuredStory;
   }
 
   .region-guide--single .region-guide__grid {
-    @media (width >= 900px) {
+    @media (width >= 1024px) {
       grid-template-columns: 1fr;
     }
   }
 
   .region-guide--single .region-guide__featured {
-    @media (width >= 900px) {
+    @media (width >= 1024px) {
       aspect-ratio: 16 / 7;
     }
   }
 
   .region-guide__dossier {
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: var(--grid-gap-compact);
+
+    @media (width >= 1024px) {
+      display: flex;
+    }
+  }
+
+  .region-guide__cards {
+    /* Contains the row's negative margins, which would otherwise collapse. */
+    display: flow-root;
+
+    @media (width >= 1024px) {
+      display: none;
+    }
   }
 </style>

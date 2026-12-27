@@ -10,8 +10,11 @@ import { buildRhythmCells, rhythmLayout } from "~/lib/rhythmGrid";
 
 export interface Props {
   articles: AnyEnArticle[];
-  /** On phones, swipe sideways instead of stacking. For short lists. */
-  swipe?: boolean;
+  /**
+   * On phones, swipe sideways instead of stacking. For short lists.
+   * "always" keeps the one row at every width, like the home tiles.
+   */
+  swipe?: boolean | "always";
 }
 
 const { articles, swipe = false } = Astro.props;
@@ -50,10 +53,15 @@ const layout = rhythmLayout(cells.length);
 
 <ul
   class:list={[
-    "rhythm-grid grid items-stretch gap-(--grid-gap-compact) sm:grid-cols-2",
-    swipe ? "card-row" : "grid-cols-1",
-    `rhythm-grid--${layout}`,
-    layout === "list" && "lg:grid-cols-3",
+    "rhythm-grid",
+    swipe === "always"
+      ? "tile-row motion-reveal-media"
+      : [
+          "grid items-stretch gap-(--grid-gap-compact) sm:grid-cols-2",
+          swipe ? "card-row" : "grid-cols-1",
+          `rhythm-grid--${layout}`,
+          layout === "list" && "lg:grid-cols-3",
+        ],
   ]}
 >
   {
@@ -61,7 +69,7 @@ const layout = rhythmLayout(cells.length);
       <li
         class:list={[
           "min-h-0 min-w-0",
-          span === 2 && "rhythm-cell--wide lg:col-span-2",
+          swipe !== "always" && span === 2 && "rhythm-cell--wide lg:col-span-2",
         ]}
       >
         <ArticleCard
@@ -71,7 +79,13 @@ const layout = rhythmLayout(cells.length);
           countries={item.countries}
           image={item.a.data.hero}
           imageAlt={item.a.data.title}
-          aspectClass={swipe ? "aspect-4/5 sm:aspect-4/3" : "aspect-4/3"}
+          aspectClass={
+            swipe === "always"
+              ? "aspect-4/5"
+              : swipe
+                ? "aspect-4/5 sm:aspect-4/3"
+                : "aspect-4/3"
+          }
           accent={item.accent}
           regionLabel={item.regionLabel}
           transitionName={`hero-${item.a.id}`}

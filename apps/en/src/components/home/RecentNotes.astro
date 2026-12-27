@@ -2,9 +2,11 @@
 /**
  * Home "Recent journal notes": the pinned article (or the newest story) as a
  * large featured card, with the next four notes of any kind stacked beside it
- * as dossier rows (the region page's guide layout).
+ * as dossier rows (the region page's guide layout). Where they do not fit
+ * beside it, they become a row of cards below that scrolls sideways.
  */
 import type { CollectionEntry } from "astro:content";
+import RhythmGrid from "~/components/home/RhythmGrid.astro";
 import RegionFeaturedStory from "~/components/region/RegionFeaturedStory.astro";
 import RegionDossier from "~/components/region/RegionDossier.astro";
 import { en } from "~/i18n/en";
@@ -86,6 +88,11 @@ const dossier = await Promise.all(
           ))}
         </div>
       )}
+      {rows.length > 0 && (
+        <div class="recent-notes__cards">
+          <RhythmGrid articles={rows} swipe="always" />
+        </div>
+      )}
     </div>
   )
 }
@@ -93,9 +100,10 @@ const dossier = await Promise.all(
 <style>
   .recent-notes {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--grid-gap-compact);
 
-    @media (width >= 900px) {
+    @media (width >= 1024px) {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       /* Featured card stretches to the height of the stacked rows. */
       align-items: stretch;
@@ -103,13 +111,24 @@ const dossier = await Promise.all(
   }
 
   .recent-notes__featured,
-  .recent-notes__rows {
+  .recent-notes__rows,
+  .recent-notes__cards {
     min-width: 0;
   }
 
   .recent-notes__rows {
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: var(--grid-gap-compact);
+
+    @media (width >= 1024px) {
+      display: flex;
+    }
+  }
+
+  .recent-notes__cards {
+    @media (width >= 1024px) {
+      display: none;
+    }
   }
 </style>

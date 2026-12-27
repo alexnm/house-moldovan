@@ -28,6 +28,7 @@ import { renderMarkdownFragment } from "~/lib/markdownFragment";
 const REGION_DOSSIER_COUNT = 3;
 
 export type RegionDossierItem = {
+  a: AnyEnArticle;
   href: string;
   title: string;
   summary: string;
@@ -52,6 +53,7 @@ async function dossierFromArticle(
       .filter((p): p is CollectionEntry<"places"> => Boolean(p))
       .map((p) => ({ id: p.id, name: p.data.name, flag: p.data.flag }));
     return {
+      a,
       href: articleHref(a),
       title: a.data.title,
       summary: a.data.summary,
@@ -62,6 +64,7 @@ async function dossierFromArticle(
   }
   const note = await regionNoteFromArticle(a, fallbackAccent);
   return {
+    a,
     href: note.href,
     title: a.data.title,
     summary: a.data.summary,
