@@ -110,7 +110,7 @@ const noteTypes = [
       <h2 class="display section-heading mt-2">{en.about.journalHeading}</h2>
     </header>
 
-    <ul class="about-notes">
+    <ul class="tile-row motion-reveal-media">
       {
         noteTypes.map((note) => (
           <li>
@@ -121,6 +121,7 @@ const noteTypes = [
               meta={note.description}
               image={note.image}
               imageAlt={note.alt}
+              aspectClass="aspect-4/5"
             />
           </li>
         ))
@@ -176,18 +177,6 @@ const noteTypes = [
 <style>
   .about-sheet {
     margin-top: clamp(3rem, 6vw, 5.5rem);
-  }
-
-  .about-notes {
-    display: grid;
-    gap: var(--grid-gap-compact);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-
-    @media (width >= 768px) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
 
   /* Full-width card: copy padded on the left, the site preview bleeding to the

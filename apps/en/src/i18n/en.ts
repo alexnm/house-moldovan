@@ -219,7 +219,7 @@ export const en = {
       itineraries: {
         title: "Itineraries",
         description:
-          "Multi-day routes across cities and borders, with day-by-day plans.",
+          "Multi-day trips across cities and borders, planned day by day.",
         href: "/itineraries",
         cta: "See itineraries",
       },
