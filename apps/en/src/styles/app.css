@@ -590,10 +590,74 @@
     }
   }
 
-  /* Home tile row (regions, featured countries): 1 → sm:2 → lg:4 */
+  /* Phone: a short row of cards you swipe sideways, with the next one peeking
+     in. From 640px up the element's own grid columns take over. */
+  .card-row {
+    @media (width < 640px) {
+      /* Room for the card shadow, which the scroll box would clip. */
+      --card-row-bleed: 0.75rem;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: min(72%, 17rem);
+      gap: var(--grid-gap-compact);
+      margin-inline: calc(var(--space-canvas-x) * -1);
+      margin-block: calc(var(--card-row-bleed) * -1);
+      padding-inline: var(--space-canvas-x);
+      padding-block: var(--card-row-bleed);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: var(--space-canvas-x);
+      scrollbar-width: none;
+    }
+  }
+
+  .card-row > * {
+    scroll-snap-align: start;
+  }
+
+  /* Home tiles (regions, featured countries): always one row. Cards share the
+     width while it lasts, and the row scrolls once they would get too narrow
+     for a two-line tagline. */
+  .tile-row {
+    --tile-min: 16.875rem;
+    --tile-row-edge: var(--space-canvas-x);
+    /* Room for the card shadow, which the scroll box would clip. */
+    --tile-row-bleed: 0.75rem;
+    display: grid;
+    grid-auto-flow: column;
+    /* On phones, always leave a glimpse of the next card. */
+    grid-auto-columns: minmax(min(var(--tile-min), 100% - 1rem), 1fr);
+    gap: var(--grid-gap-compact);
+    margin-inline: calc(var(--tile-row-edge) * -1);
+    margin-block: calc(var(--tile-row-bleed) * -1);
+    padding-inline: var(--tile-row-edge);
+    padding-block: var(--tile-row-bleed);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--tile-row-edge);
+    scrollbar-width: none;
+
+    @media (width >= 768px) {
+      --tile-min: 17.25rem;
+      --tile-row-edge: var(--space-canvas-x-md);
+    }
+
+    /* A mouse has no sideways swipe, so give it a scrollbar. */
+    @media (hover: hover) and (pointer: fine) {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-ink-dim) transparent;
+    }
+  }
+
+  .tile-row > * {
+    scroll-snap-align: start;
+  }
+
+  /* When page regions: swipe → sm:2 → lg:4 */
   .grid-tiles {
     display: grid;
-    grid-template-columns: 1fr;
     gap: var(--grid-gap-compact);
 
     @media (width >= 640px) {
@@ -1046,6 +1110,18 @@
   /* Media enter-on-scroll (cards, photo grids). Explicit class only. */
   .motion-reveal-media {
     animation: cinema-reveal-media var(--duration-enter) var(--ease-cinema) both;
+  }
+
+  /* A swipe row is its own scroller, so view() would track the wrong one.
+     A tile row reveals as a whole instead: the class sits on the row. */
+  .tile-row .motion-reveal-media {
+    animation: none;
+  }
+
+  @media (width < 640px) {
+    .card-row .motion-reveal-media {
+      animation: none;
+    }
   }
 
   /* Hero image depth. Alias: .parallax */

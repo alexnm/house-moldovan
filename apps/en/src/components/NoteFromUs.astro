@@ -2,7 +2,7 @@
 /**
  * Authors' note: portrait, kicker, optional heading, body slot, signature,
  * and a bottom-right call to action. Passport stamps sit in a narrow column
- * on wide screens.
+ * on wide screens, and are left out where that column does not fit.
  */
 import CoverImage from "@shared/components/media/CoverImage.astro";
 import PassportStamp from "~/components/country/PassportStamp.astro";
@@ -103,13 +103,20 @@ const TILTS = [-9, 6, -4, 10] as const;
     align-items: start;
     margin: 0;
     overflow: hidden;
-    padding: clamp(1.5rem, 4vw, 3.25rem);
+    --note-pad: clamp(1.5rem, 4vw, 3.25rem);
+    padding: var(--note-pad);
     border-radius: 4px;
     border-left: 4px solid var(--color-accent);
     background: var(--note-bg);
 
     @media (width >= 768px) {
       gap: 2.25rem;
+    }
+
+    /* Text fills the card: its uneven line ends already add space on the
+       right, so half the padding looks even with the left. */
+    @media (width < 1100px) {
+      padding-right: calc(var(--note-pad) / 2);
     }
   }
 
@@ -199,13 +206,9 @@ const TILTS = [-9, 6, -4, 10] as const;
     color: var(--color-ink);
   }
 
-  /* Stamps beside the note; a loose row below it on narrower screens. */
+  /* Only where they fit beside the note. */
   .note-from-us__stamps {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem 1.25rem;
+    display: none;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -222,37 +225,27 @@ const TILTS = [-9, 6, -4, 10] as const;
 
   /* Hand-placed, not a grid: each index has its own spot down the card. */
   .note-from-us__stamp {
-    @media (width >= 1100px) {
-      position: absolute;
-    }
+    position: absolute;
   }
 
   .note-from-us__stamp:nth-child(1) {
-    @media (width >= 1100px) {
-      top: 0;
-      left: 1.35rem;
-    }
+    top: 0;
+    left: 1.35rem;
   }
 
   .note-from-us__stamp:nth-child(2) {
-    @media (width >= 1100px) {
-      top: 22%;
-      left: 46%;
-    }
+    top: 22%;
+    left: 46%;
   }
 
   .note-from-us__stamp:nth-child(3) {
-    @media (width >= 1100px) {
-      top: 50%;
-      left: 0;
-    }
+    top: 50%;
+    left: 0;
   }
 
   .note-from-us__stamp:nth-child(4) {
-    @media (width >= 1100px) {
-      bottom: 0;
-      left: 28%;
-    }
+    bottom: 0;
+    left: 28%;
   }
 
   /* Below sm the portrait joins the signature row. */
@@ -299,11 +292,6 @@ const TILTS = [-9, 6, -4, 10] as const;
       order: 5;
       align-self: center;
       align-items: center;
-    }
-
-    .note-from-us__stamps {
-      order: 6;
-      align-self: stretch;
     }
   }
 </style>

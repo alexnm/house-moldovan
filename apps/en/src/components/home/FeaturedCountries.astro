@@ -36,7 +36,7 @@ const featured = getFeaturedCountries(places);
         </a>
       </header>
 
-      <ul class="grid-tiles">
+      <ul class="tile-row motion-reveal-media">
         {featured.map((country) => {
           const region = regionsById.get(regionIdFromPlace(country));
           const accent = country.data.accent ?? region?.data.accent;

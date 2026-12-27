@@ -331,14 +331,16 @@ Photo cards keep gradient scrims and a short accent tick (not a full-width chrom
 - **Kicker:** `.stamp` / `.stamp-badge` top-left over the scrim.
 - **Enter:** `.motion-reveal-media` on the card (or list item for country/itinerary tiles).
 - **Hover:** `.motion-hover-media` on the **cover shell** (`--motion-photo-scale` 1.04, `--duration-media` 700ms). Not on the `.cover-image` img.
-- **Layout:** `RhythmGrid`, everywhere articles are listed. The number of cards picks the desktop layout: one or two take half the width each; three share one row split 4:3:3, with the first card leading (Journal sections, Continue reading); four or more use three columns repeating 2-1 / 1-1-1 / 1-2 / 1-1-1, and the last rows adjust so none is part-empty. Every row has the same height (34% of the grid width). Never go to four columns: titles get crowded. Below 1024px every card is 4:3, in two columns or one, with a shorter fade.
+- **Layout:** `RhythmGrid`, everywhere articles are listed. The number of cards picks the desktop layout: one or two take half the width each; three share one row split 4:3:3, with the first card leading (Journal sections, Continue reading); four or more use three columns repeating 2-1 / 1-1-1 / 1-2 / 1-1-1, and the last rows adjust so none is part-empty. Every row has the same height (34% of the grid width). Never go to four columns: titles get crowded. Below 1024px every card is 4:3, in two equal columns down to 640px and one below that, with a shorter fade. No card spans both columns, so an odd last card leaves the cell beside it empty.
+- **Swipe rows (phones):** Below 640px, short rows of cards use `.card-row`: one sideways-scrolling row with the next card peeking in, instead of a stack. Used for the Journal sections, Continue reading, country highlights, a country's articles (when there is more than one) and the When page regions. Long or filterable lists still stack.
+- **Home tiles (all sizes):** Regions and featured destinations use `.tile-row`: always one row. The four cards share the width while each has at least `17.25rem` (`16.875rem` on phones), enough for a two-line tagline, and the row scrolls below that. Keep taglines to about 55 characters, 60 at most.
 
 ### Region Strip (home)
 
 - **Drenched tiles:** `aspect-4/5` panels in regional accent + derived ink text.
 - **Watermark:** Giant chapter number (`01`–`04`) at low opacity.
 - **Type:** Uppercase condensed region name; Nunito tagline.
-- **Enter:** `.motion-reveal-media` on each list item.
+- **Enter:** `.motion-reveal-media` on the row, not the items, because the row is a scroller.
 - **Hover:** `.motion-hover-lift-strong` (`--motion-lift-strong` 1rem) + `.motion-hover-chevron`; pointer-fine only.
 
 ### Heroes (home + article + explore + region)

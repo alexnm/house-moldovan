@@ -21,7 +21,7 @@ const PIN_GLYPH =
   aria-label={en.places.highlightsLabel(countryName)}
 >
   <div
-    class:list={["country-highlights", `country-highlights--${shots.length}`]}
+    class:list={["card-row country-highlights", `country-highlights--${shots.length}`]}
   >
     {
       shots.map((shot, index) => {
@@ -68,7 +68,6 @@ const PIN_GLYPH =
 <style>
   .country-highlights {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
     gap: var(--grid-gap-compact);
   }
 

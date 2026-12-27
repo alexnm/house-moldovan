@@ -150,7 +150,10 @@ const sections: SectionLink[] = [
 
       {
         entries.length > 0 ? (
-          <RhythmGrid articles={entries.map((e) => e.article)} />
+          <RhythmGrid
+            articles={entries.map((e) => e.article)}
+            swipe={entries.length > 1}
+          />
         ) : (
           <div class="space-y-4 py-12">
             <p class="text-ink-dim">{en.places.noStoriesYet}</p>

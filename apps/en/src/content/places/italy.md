@@ -3,7 +3,7 @@ name: Italy
 flag: 🇮🇹
 localName: "Italia"
 region: europe
-tagline: No country in Europe packs so much beauty and so many different sights
+tagline: No country in Europe packs in so much beauty
 bestTime:
   - months: [4, 5, 6, 9, 10]
     label: cities and the countryside

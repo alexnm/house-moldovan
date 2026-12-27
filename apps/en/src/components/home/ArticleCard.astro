@@ -8,8 +8,10 @@ export interface Props {
   href: string;
   title: string;
   kicker?: string;
-  /** Subtitle under title, e.g. countries (flags + names). */
+  /** Subtitle under title. */
   meta?: string;
+  /** Countries under the title, kept to one line on narrow cards. */
+  countries?: { flag: string; name: string }[];
   image: ImageMetadata;
   imageAlt: string;
   size?: "md" | "lg";
@@ -29,6 +31,7 @@ const {
   title,
   kicker,
   meta,
+  countries = [],
   image,
   imageAlt,
   size = "md",
@@ -103,6 +106,29 @@ const titleSize = "text-card-title";
           <p class="mt-2.5 font-sans text-balance text-photo-ink">{meta}</p>
         )
       }
+      {
+        countries.length > 0 && (
+          <p
+            class:list={[
+              "article-card__countries mt-2.5 font-sans text-balance text-photo-ink",
+              countries.length === 2 && "article-card__countries--pair",
+              countries.length > 2 && "article-card__countries--many",
+            ]}
+          >
+            <span>
+              {countries.map(({ flag, name }, i) => (
+                <Fragment>
+                  {i > 0 && " · "}
+                  <span class="article-card__flag" aria-hidden="true">
+                    {`${flag} `}
+                  </span>
+                  {name}
+                </Fragment>
+              ))}
+            </span>
+          </p>
+        )
+      }
     </div>
   </figure>
 </a>
@@ -111,6 +137,28 @@ const titleSize = "text-card-title";
   .article-card {
     --card-accent: var(--color-accent);
   }
+  /* Keep the countries on one line: names matter more than flags, so the
+     flags go first, then three names shrink a little to fit. */
+  .article-card__countries {
+    container-type: inline-size;
+  }
+
+  @container (width < 13rem) {
+    .article-card__countries--pair .article-card__flag {
+      display: none;
+    }
+  }
+
+  @container (width < 18rem) {
+    .article-card__countries--many .article-card__flag {
+      display: none;
+    }
+
+    .article-card__countries--many > span {
+      font-size: min(1em, 7cqi);
+    }
+  }
+
   /* Beat Astro's unlayered `[data-astro-image]{height:auto}` (replaced elements
      ignore inset-stretching, so object-cover needs an explicit height). */
   .article-card figure img {

@@ -3,7 +3,6 @@ import type { CollectionEntry } from "astro:content";
 import ArticleCard from "./ArticleCard.astro";
 import type { AnyEnArticle } from "~/lib/content";
 import { getPlace, primaryCountryFromArticle } from "~/lib/content";
-import { countryLine } from "~/lib/articlePlaces";
 import type { Accent } from "@shared/lib/accent";
 import { getAllRegions, regionIdFromPlace, regionMapById } from "~/lib/regions";
 import { articleHref, articleKicker } from "~/lib/articles";
@@ -11,16 +10,18 @@ import { buildRhythmCells, rhythmLayout } from "~/lib/rhythmGrid";
 
 export interface Props {
   articles: AnyEnArticle[];
+  /** On phones, swipe sideways instead of stacking. For short lists. */
+  swipe?: boolean;
 }
 
-const { articles } = Astro.props;
+const { articles, swipe = false } = Astro.props;
 const regionsById = regionMapById(await getAllRegions());
 
 type Enriched = {
   a: AnyEnArticle;
   accent?: Accent;
   regionLabel?: string;
-  countryMeta: string;
+  countries: { flag: string; name: string }[];
 };
 
 const enriched: Enriched[] = await Promise.all(
@@ -35,7 +36,10 @@ const enriched: Enriched[] = await Promise.all(
       a,
       accent: primary?.data.accent ?? region?.data.accent,
       regionLabel: region?.data.name,
-      countryMeta: countryLine(resolved),
+      countries: resolved.map(({ data }) => ({
+        flag: data.flag,
+        name: data.name,
+      })),
     };
   }),
 );
@@ -46,9 +50,10 @@ const layout = rhythmLayout(cells.length);
 
 <ul
   class:list={[
-    "rhythm-grid grid grid-cols-1 items-stretch gap-(--grid-gap-compact)",
+    "rhythm-grid grid items-stretch gap-(--grid-gap-compact) sm:grid-cols-2",
+    swipe ? "card-row" : "grid-cols-1",
     `rhythm-grid--${layout}`,
-    layout === "list" ? "md:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2",
+    layout === "list" && "lg:grid-cols-3",
   ]}
 >
   {
@@ -63,10 +68,10 @@ const layout = rhythmLayout(cells.length);
           href={articleHref(item.a)}
           title={item.a.data.title}
           kicker={articleKicker(item.a)}
-          meta={item.countryMeta}
+          countries={item.countries}
           image={item.a.data.hero}
           imageAlt={item.a.data.title}
-          aspectClass="aspect-4/3"
+          aspectClass={swipe ? "aspect-4/5 sm:aspect-4/3" : "aspect-4/3"}
           accent={item.accent}
           regionLabel={item.regionLabel}
           transitionName={`hero-${item.a.id}`}
@@ -95,13 +100,6 @@ const layout = rhythmLayout(cells.length);
     .rhythm-grid :global(.stamp) {
       text-shadow: 0 1px 8px
         color-mix(in oklch, var(--color-photo-scrim) 60%, transparent);
-    }
-  }
-
-  /* Two columns: the lead card takes a whole row, so no cell stays empty. */
-  @media (640px <= width < 1024px) {
-    .rhythm-grid--trio > li:first-child {
-      grid-column: span 2;
     }
   }
 

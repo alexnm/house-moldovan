@@ -1,6 +1,6 @@
 ---
 name: Asia
-tagline: Our favorite winter getaway, where ancient cultures meet tropical weather
+tagline: Our winter getaway with ancient cultures and tropical weather
 accent: saffron
 order: 1
 featured: kyoto-travel-guide
